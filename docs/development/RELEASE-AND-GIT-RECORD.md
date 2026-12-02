@@ -29,4 +29,19 @@ git ls-remote --heads origin refs/heads/docs/t01-product-plan
 
 ## 后续轮次回执字段
 
+**启动提交回执（非功能交付）：** 2026-12-02 17:03:31 UTC+08:00，`git ls-remote --exit-code --heads origin refs/heads/dev/t02-technical-admission` 与本地 HEAD 均为 `eef3456193a9700001f93df520e94bd6102b6d82`，技术工作区干净。首次 push 遇 `Empty reply from server`；回读确认新 ref 不存在后，以单次 HTTP/1.1 设置普通 push 成功，新建上述分支，未强推、合并或发布。
+
 阶段/Task；前后端仓库及分支；输入与实现 SHA；差异白名单；QA 证据与缺陷；普通 push 退出结果；完整远端 SHA 和观察时间；双仓工作区；上线状态（独立审批）。工程管理文档 SHA 与业务 Task 的实现 SHA 分栏记录。
+
+### T02 首批独立复核｜后端逐项交付
+
+下表均为 `dev/t02-technical-admission` 普通 push 成功后，对同一精确远端 ref 的实际回读；时间为 2026-12-02，UTC+08:00。每行 SHA 为该次本地提交及当时远端 HEAD，不表示最终分支永远指向该行。
+
+| Task | QA 裁决 | 提交＝远端 HEAD | 回读时间 |
+|---|---|---|---|
+| DEV-TECH-001-01 | PASS（固定候选坐标） | `c0680552027d61940ae0faa65ee0c7bf934c9288` | 17:36:14 |
+| DEV-TECH-004-01 | PASS（失败复现）；原生检查 FAIL | `31f05d2fb491cb6fe397b8bee1bc15d5a764c842` | 17:36:32 |
+| DEV-TECH-005-01 | PASS（发行物）；无实例验收 | `e6662a3795f3aa39042d38383777bffa14fcd8aa` | 17:36:44 |
+| DEV-TECH-006-01 | BLOCKED（资源未授权），仅交付证明缺口的材料 | `60c1b8c4254a3b606241af4c70239dd512d656ad` | 17:36:55 |
+
+四项取证无前端改动；复现使用前端 `main` 的 `ffe3dfc35e63a9396f77233b0751ff84b5f04810`，本地与同名远端核对一致。随后从同一 SHA 新建前端隔离工作分支用于 `DEV-TECH-004-02`，不冒称已有前端修复提交。未合并、打标签或部署。Git 内报告为文本版本；复核原始字节应依各报告记录的原始 SHA-256 及保留的本地证据，不以 Git 行尾转换后的文本重新推定原始哈希。

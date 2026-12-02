@@ -205,8 +205,8 @@
 
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
-| DEV-TECH-005-01 | 锁定引擎发行物 | 用固定 tag/commit 核镜像 digest、API 文档与依赖，不能用 DEV 文档替代 | 无任务依赖；须阶段批准 | IN_PROGRESS | — |
-| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | NOT_STARTED | — |
+| DEV-TECH-005-01 | 锁定引擎发行物 | 用固定 tag/commit 核镜像 digest、API 文档与依赖，不能用 DEV 文档替代 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `e6662a3795f3aa39042d38383777bffa14fcd8aa`（[发行物 QA](evidence/t02/DEV-TECH-005-01/qa.md)）；无前端变更 |
+| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | BLOCKED | — |
 
 ### TECH-004 · P0 · T02 · TS
 
@@ -216,8 +216,8 @@
 
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
-| DEV-TECH-004-01 | 复现并归类类型债 | 按锁文件、Node/pnpm 版本运行原生 ts:check，留未过滤诊断，按码和目录归并 | 无任务依赖；须阶段批准 | IN_PROGRESS | — |
-| DEV-TECH-004-02 | 处理主类缺失符号 | 对 TS2304 逐簇定位引用/声明边界，小批复核前后计数，不假设单一根因 | DEV-TECH-004-01 | NOT_STARTED | — |
+| DEV-TECH-004-01 | 复现并归类类型债 | 按锁文件、Node/pnpm 版本运行原生 ts:check，留未过滤诊断，按码和目录归并 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `31f05d2fb491cb6fe397b8bee1bc15d5a764c842`（[复现 QA](evidence/t02/DEV-TECH-004-01/qa.md)）；前端输入 `ffe3dfc35e63a9396f77233b0751ff84b5f04810`，无修复提交 |
+| DEV-TECH-004-02 | 处理主类缺失符号 | 对 TS2304 逐簇定位引用/声明边界，小批复核前后计数，不假设单一根因 | DEV-TECH-004-01 | IN_PROGRESS | — |
 | DEV-TECH-004-03 | 处理剩余类型债与准入 | 复核其他诊断及回归，原生 ts:check 成功且 lint/build 不被替代 | DEV-TECH-004-02 | NOT_STARTED | — |
 
 ### TECH-001 · P0 · T02 · BASE
@@ -228,8 +228,8 @@
 
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
-| DEV-TECH-001-01 | 锁定生产候选依赖 | 用实际 POM/解析树比对 JDK、Boot 和两个定制 BOM，同一输入解析出相同坐标 | 无任务依赖；须阶段批准 | IN_PROGRESS | — |
-| DEV-TECH-001-02 | 核验支持与退出路线 | 供应商、维护人、升级窗口及回退环境可查，缺支持承诺不记准入 | DEV-TECH-001-01 | NOT_STARTED | — |
+| DEV-TECH-001-01 | 锁定生产候选依赖 | 用实际 POM/解析树比对 JDK、Boot 和两个定制 BOM，同一输入解析出相同坐标 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `c0680552027d61940ae0faa65ee0c7bf934c9288`（[坐标 QA](evidence/t02/DEV-TECH-001-01/qa.md)）；无前端变更 |
+| DEV-TECH-001-02 | 核验支持与退出路线 | 供应商、维护人、升级窗口及回退环境可查，缺支持承诺不记准入 | DEV-TECH-001-01 | IN_PROGRESS | — |
 
 ### TECH-006 · P0 · T02 · OPS
 
@@ -239,7 +239,7 @@
 
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
-| DEV-TECH-006-01 | 核定环境权限和用途 | 列环境、资源所有人、脱敏样本、模型准用、凭证托管，缺授权不接真实数据 | 无任务依赖；须阶段批准 | IN_PROGRESS | — |
+| DEV-TECH-006-01 | 核定环境权限和用途 | 列环境、资源所有人、脱敏样本、模型准用、凭证托管，缺授权不接真实数据 | 无任务依赖；须阶段批准 | BLOCKED | 后端 `60c1b8c4254a3b606241af4c70239dd512d656ad`（[阻断证据](evidence/t02/DEV-TECH-006-01/qa.md)，非完成提交）；无前端变更 |
 | DEV-TECH-006-02 | 演练验证环境恢复 | 在获准隔离库备份并恢复到独立目标，对记录数、访问范围及失败回退取证 | DEV-TECH-006-01 | NOT_STARTED | — |
 
 ### KB-014 · P0 · T02 · LIB
