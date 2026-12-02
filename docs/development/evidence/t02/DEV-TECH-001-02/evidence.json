@@ -1,0 +1,393 @@
+{
+  "task": "DEV-TECH-001-02",
+  "http": [
+    {
+      "id": 1,
+      "key": "boot",
+      "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.1.2/spring-boot-dependencies-4.1.2.pom",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 141480,
+      "sha256": "3ebfa36de39b9231236456542b09daa0d071b6f4780209323dbe6795a4522124"
+    },
+    {
+      "id": 2,
+      "key": "ai",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai/spring-ai-bom/2.1.0-jdk25-preview-20261119/spring-ai-bom-2.1.0-jdk25-preview-20261119.pom",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 54101,
+      "sha256": "a112cbbebada93f163660b58eea2d276e101d0e0cd4ba913186a2b2bf22e80d3"
+    },
+    {
+      "id": 3,
+      "key": "ali",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai-alibaba/spring-ai-alibaba-bom/1.1.2.2-jdk25-20261119/spring-ai-alibaba-bom-1.1.2.2-jdk25-20261119.pom",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 5703,
+      "sha256": "71bd3641d0718f0b2982cb7b200d8b7ca2814bfa2512c8e6bde770a7be78af2f"
+    },
+    {
+      "id": 4,
+      "key": "bootjar",
+      "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/4.1.2/spring-boot-4.1.2.jar",
+      "utc": "2026-12-02T09:46:16+00:00",
+      "status": 200,
+      "bytes": 1392971,
+      "sha256": "1fbf6443a301eb9a098bd024149c0edc6578b073f75da8c98bc1af84c43a8f59"
+    },
+    {
+      "id": 5,
+      "key": "openaijar",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai/spring-ai-starter-model-openai/2.1.0-jdk25-preview-20261119/spring-ai-starter-model-openai-2.1.0-jdk25-preview-20261119.jar",
+      "utc": "2026-12-02T09:46:16+00:00",
+      "status": 200,
+      "bytes": 2322,
+      "sha256": "69dadc607c1a012e3da1fc87d507f7c67ff7cf4f591fb1f315020dbd4e64b4d8"
+    },
+    {
+      "id": 6,
+      "key": "dashscopejar",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai-alibaba/spring-ai-alibaba-starter-dashscope/1.1.2.2-jdk25-20261119/spring-ai-alibaba-starter-dashscope-1.1.2.2-jdk25-20261119.jar",
+      "utc": "2026-12-02T09:46:16+00:00",
+      "status": 200,
+      "bytes": 2510,
+      "sha256": "816037d47a9814dfd3e58010213e0ff4b8205c60a967248791fd02795fe5b780"
+    },
+    {
+      "id": 7,
+      "key": "archive",
+      "url": "https://jdk.java.net/archive/",
+      "utc": "2026-12-02T09:43:14+00:00",
+      "status": 200,
+      "bytes": 106575,
+      "sha256": "71df33994328fd2daaa951c196270821f02862f77f73775f53bbbc0eedd861a4"
+    },
+    {
+      "id": 8,
+      "key": "oracle",
+      "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "utc": "2026-12-02T09:43:12+00:00",
+      "status": 200,
+      "bytes": 49320,
+      "sha256": "0fb5f2b8127cf88533b7538e949189bf12fc36aa7495a7cf6c7a4de4aa928d36"
+    },
+    {
+      "id": 9,
+      "key": "temurin",
+      "url": "https://adoptium.net/support/",
+      "utc": "2026-12-02T09:43:13+00:00",
+      "status": 200,
+      "bytes": 169446,
+      "sha256": "948b08663ff15b158d8ccade1294435c2b6187b346a8ecd37d37c1badd9ee7b4"
+    },
+    {
+      "id": 10,
+      "key": "bootrelease",
+      "url": "https://spring.io/blog/2026/10/23/spring-boot-4-1-2-available-now/",
+      "utc": "2026-12-02T09:45:02+00:00",
+      "status": 200,
+      "bytes": 394955,
+      "sha256": "4c10bb6d23449991382e89bb488be178703fe211f7d125499fdb10aaeb0532b7"
+    },
+    {
+      "id": 11,
+      "key": "bootreq",
+      "url": "https://raw.githubusercontent.com/spring-projects/spring-boot/v4.1.2/documentation/spring-boot-docs/src/docs/antora/modules/ROOT/pages/system-requirements.adoc",
+      "utc": "2026-12-02T09:43:14+00:00",
+      "status": 200,
+      "bytes": 1647,
+      "sha256": "c7aee506692290e6e3c136fc89e23689732e2b88412b7636622c02f956f9e515"
+    },
+    {
+      "id": 12,
+      "key": "g4",
+      "url": "https://api.spring.io/projects/spring-boot/generations/4.1.x",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 511,
+      "sha256": "8a24c4140fc1d22387716da251af060594740968f68e546311cdee161bfe50f6"
+    },
+    {
+      "id": 13,
+      "key": "g2",
+      "url": "https://api.spring.io/projects/spring-boot/generations/2.7.x",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 490,
+      "sha256": "f599ee4b1beb5fb54be3a9c034de33a022eb5b1413b024c24921f698fae96104"
+    },
+    {
+      "id": 14,
+      "key": "boot27",
+      "url": "https://spring.io/blog/2023/11/23/spring-boot-2-7-18-available-now",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 397706,
+      "sha256": "322f2a92fb3af1c81899c748b2deb8d83cd9c8c0a49ef2366015abbaa2ecb9b9"
+    },
+    {
+      "id": 15,
+      "key": "policy",
+      "url": "https://spring.io/support-policy/",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 389350,
+      "sha256": "0b778ecc3e8f68da6eca656dcbe5d094b8da69678cbc2257b43a276937483a78"
+    },
+    {
+      "id": 16,
+      "key": "maven",
+      "url": "https://maven.apache.org/docs/history.html",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 45531,
+      "sha256": "322fd00ef255fa40ab0e9750cc9a01c4cd10ca2bdc339ad52b26a6979a0e4be8"
+    },
+    {
+      "id": 17,
+      "key": "captcha",
+      "url": "https://repo.maven.apache.org/maven2/com/anji-plus/captcha-spring-boot-starter/2.0.0/captcha-spring-boot-starter-2.0.0.pom",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 6033,
+      "sha256": "f18fa0b7aef0756b8947ce4af53eb95b614e45bfeaa964121942d4884120d147"
+    },
+    {
+      "id": 18,
+      "key": "aop",
+      "url": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-aop/2.7.14/spring-boot-starter-aop-2.7.14.pom",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 2468,
+      "sha256": "b3bca77f8deab2158249d2ce84cdd487e80face70a416c4eb053ba86cbaec1d8"
+    },
+    {
+      "id": 19,
+      "key": "openai",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai/spring-ai-starter-model-openai/2.1.0-jdk25-preview-20261119/spring-ai-starter-model-openai-2.1.0-jdk25-preview-20261119.pom",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 4225,
+      "sha256": "fa07a35ff29413c02eabf3e1dfac8168c34a647f035a649755e01bf85a253b94"
+    },
+    {
+      "id": 20,
+      "key": "dashscope",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai-alibaba/spring-ai-alibaba-starter-dashscope/1.1.2.2-jdk25-20261119/spring-ai-alibaba-starter-dashscope-1.1.2.2-jdk25-20261119.pom",
+      "utc": "2026-12-02T09:43:11+00:00",
+      "status": 200,
+      "bytes": 2574,
+      "sha256": "2994c1ff31798e72f08ed69a530d131ef5d315bc19e156729daa1925fb0fb7ca"
+    },
+    {
+      "id": 21,
+      "key": "aipub",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai/10e2f42da488e6f09974a883871d50f4f8ff1ab0/README.md",
+      "utc": "2026-12-02T09:47:15+00:00",
+      "status": 200,
+      "bytes": 13851,
+      "sha256": "62657a59805a17067e0c73d3ba22f15401d6e719180d39e97db739295dbe47e7"
+    },
+    {
+      "id": 22,
+      "key": "alipub",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai-alibaba/59ab3e10679dc48862a211b7bb47d8f71d49b188/README.md",
+      "utc": "2026-12-02T09:47:15+00:00",
+      "status": 200,
+      "bytes": 21584,
+      "sha256": "e370aae89bb4a4d7f7c5f1faffd06aa2705f67ed2a1f379ceb6d1cd513e729de"
+    },
+    {
+      "id": 23,
+      "key": "aicompat",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai/10e2f42da488e6f09974a883871d50f4f8ff1ab0/COMPATIBILITY.md",
+      "utc": "2026-12-02T09:47:15+00:00",
+      "status": 200,
+      "bytes": 5856,
+      "sha256": "24b430cf39c80d85cd2c0ef5bcccb6c29c606c7a510070a8efc7b4a3f1da1abb"
+    },
+    {
+      "id": 24,
+      "key": "alicompat",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai-alibaba/59ab3e10679dc48862a211b7bb47d8f71d49b188/COMPATIBILITY.md",
+      "utc": "2026-12-02T09:47:15+00:00",
+      "status": 200,
+      "bytes": 14165,
+      "sha256": "34d7a5a3015b0058e9668c3780ebcc498f2cbfda98a3ed5570be68cc37706c63"
+    },
+    {
+      "id": 25,
+      "key": "aipom",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai/10e2f42da488e6f09974a883871d50f4f8ff1ab0/pom.xml",
+      "utc": "2026-12-02T09:47:15+00:00",
+      "status": 200,
+      "bytes": 44934,
+      "sha256": "8241245cd5a4735aa263fcc1b19a863f6c1776b5e5160e4878237915906ec29b"
+    },
+    {
+      "id": 26,
+      "key": "alipom",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai-alibaba/59ab3e10679dc48862a211b7bb47d8f71d49b188/pom.xml",
+      "utc": "2026-12-02T09:47:15+00:00",
+      "status": 200,
+      "bytes": 29466,
+      "sha256": "81f2e4477875b684c2f25df31b285fc234e8485aca25e56477a9479627f02a8d"
+    },
+    {
+      "id": 27,
+      "key": "aiupraw",
+      "url": "https://raw.githubusercontent.com/spring-projects/spring-ai/4cce4caa9653092624b20ae1113633b3ad97d256/pom.xml",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 44907,
+      "sha256": "bf5222be353a1f3ce0ec60574600e54cd4e7423052583b754d270733c55c7cc8"
+    },
+    {
+      "id": 28,
+      "key": "aliupraw",
+      "url": "https://raw.githubusercontent.com/alibaba/spring-ai-alibaba/17e26ff6fe951d605771c1845229ca3edb043634/pom.xml",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 26963,
+      "sha256": "d6bf3c3f422a21494b56be4282173daf4ad82adcee18c8f51528ed5175f268bc"
+    },
+    {
+      "id": 29,
+      "key": "aliextupraw",
+      "url": "https://raw.githubusercontent.com/spring-ai-alibaba/spring-ai-extensions/72fcf8ae1b89fdc22d771f8d6a5c30a8271550fb/pom.xml",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 35306,
+      "sha256": "d69ca877de8948f0e55f4135e79f66dc121f8dfec4b2ea2fc85ec9b8dc1b3b64"
+    },
+    {
+      "id": 30,
+      "key": "aimodelsources",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai/spring-ai-openai/2.1.0-jdk25-preview-20261119/spring-ai-openai-2.1.0-jdk25-preview-20261119-sources.jar",
+      "utc": "2026-12-02T09:46:18+00:00",
+      "status": 200,
+      "bytes": 146133,
+      "sha256": "ae9d62d121c3a2f6077d69d1bfd64ed2ed14245b4eca93d3afdbe5d3b865734c"
+    },
+    {
+      "id": 31,
+      "key": "aisample",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai/10e2f42da488e6f09974a883871d50f4f8ff1ab0/models/spring-ai-openai/src/main/java/org/springframework/ai/openai/OpenAiChatModel.java",
+      "utc": "2026-12-02T09:48:56+00:00",
+      "status": 200,
+      "bytes": 90513,
+      "sha256": "740fb474838498f19ce2a4f53ea63f64dafee6b6fc6e7de9c695496da8cf5f99"
+    },
+    {
+      "id": 32,
+      "key": "alimodelsources",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai-alibaba/spring-ai-alibaba-dashscope/1.1.2.2-jdk25-20261119/spring-ai-alibaba-dashscope-1.1.2.2-jdk25-20261119-sources.jar",
+      "utc": "2026-12-02T09:46:18+00:00",
+      "status": 200,
+      "bytes": 314980,
+      "sha256": "5e0a8fa552219a3b2e2366589c88fd10f008960b92026819001ec13721d59506"
+    },
+    {
+      "id": 33,
+      "key": "alisample",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai-alibaba/59ab3e10679dc48862a211b7bb47d8f71d49b188/extensions/models/dashscope/src/main/java/com/alibaba/cloud/ai/dashscope/chat/DashScopeChatModel.java",
+      "utc": "2026-12-02T09:49:53+00:00",
+      "status": 200,
+      "bytes": 34325,
+      "sha256": "4747c53ca55ee50dcbf1aa66697e0451b3a2e5ad31c0aa232a9f3f6ed07ea9b8"
+    },
+    {
+      "id": 34,
+      "key": "openaisources",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai/spring-ai-starter-model-openai/2.1.0-jdk25-preview-20261119/spring-ai-starter-model-openai-2.1.0-jdk25-preview-20261119-sources.jar",
+      "utc": "2026-12-02T09:46:16+00:00",
+      "status": 200,
+      "bytes": 4730,
+      "sha256": "09c189aa21fd4b007b7edafaee75508002b98f6cd29a5577950fa9766a7dc51b"
+    },
+    {
+      "id": 35,
+      "key": "dashscopesources",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai-alibaba/spring-ai-alibaba-starter-dashscope/1.1.2.2-jdk25-20261119/spring-ai-alibaba-starter-dashscope-1.1.2.2-jdk25-20261119-sources.jar",
+      "utc": "2026-12-02T09:46:18+00:00",
+      "status": 200,
+      "bytes": 5877,
+      "sha256": "3457f95e5d99727a6f726b33337c571b7edf09cf203d21e40cdffc4183e87968"
+    },
+    {
+      "id": 36,
+      "key": "aiindex",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai/spring-ai-bom/2.1.0-jdk25-preview-20261119/",
+      "utc": "2026-12-02T09:50:56+00:00",
+      "status": 200,
+      "bytes": 2584,
+      "sha256": "cb08d291826cf7171386e2d8b1113ca1d6e979e9c6d1ed508054659b7fcdb7ce"
+    },
+    {
+      "id": 37,
+      "key": "aliindex",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai-alibaba/spring-ai-alibaba-bom/1.1.2.2-jdk25-20261119/",
+      "utc": "2026-12-02T09:50:56+00:00",
+      "status": 200,
+      "bytes": 2644,
+      "sha256": "af0f3e977c40d19cc9f64b63724e86b507ec2d91a1fc9b126265ea9a6d9dafea"
+    },
+    {
+      "id": 38,
+      "key": "openaiindex",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai/spring-ai-starter-model-openai/2.1.0-jdk25-preview-20261119/",
+      "utc": "2026-12-02T09:50:56+00:00",
+      "status": 200,
+      "bytes": 10664,
+      "sha256": "f0375590d8cd95b50cb92c9d7f5e6c699e76f86368287f3e505cfe9cca39d78f"
+    },
+    {
+      "id": 39,
+      "key": "dashscopeindex",
+      "url": "https://repo.maven.apache.org/maven2/cn/iocoder/spring-ai-alibaba/spring-ai-alibaba-starter-dashscope/1.1.2.2-jdk25-20261119/",
+      "utc": "2026-12-02T09:50:56+00:00",
+      "status": 200,
+      "bytes": 10598,
+      "sha256": "38b6af31dd36a670a162a276da49b5b9ebe4e358491077492a80e5bd3e8af271"
+    },
+    {
+      "id": 40,
+      "key": "alireadme",
+      "url": "https://raw.githubusercontent.com/yudaocode/yudao-spring-ai-alibaba/163235bc1eced8694c6682bf7503f43c306efa36/README.md",
+      "utc": "2026-12-02T09:46:16+00:00",
+      "status": 200,
+      "bytes": 22303,
+      "sha256": "51e6344738f71987a98c2b03b06d7dff3e0ebd6022defc832892d0844d3fa17a"
+    },
+    {
+      "id": 41,
+      "key": "upstreamali",
+      "url": "https://github.com/alibaba/spring-ai-alibaba/releases/tag/v2.0.3.0",
+      "utc": "2026-12-02T09:47:15+00:00",
+      "status": 200,
+      "bytes": 155424,
+      "sha256": "77e4e3de391f91441756a2c059d95a308d2255df3c476583c8c0aa5a1d6d09a9"
+    }
+  ],
+  "git": {
+    "ai_gitee.com": {
+      "url": "https://gitee.com/yudaocode/yudao-spring-ai.git"
+    },
+    "ali_gitee.com": {
+      "url": "https://gitee.com/yudaocode/yudao-spring-ai-alibaba.git"
+    },
+    "ai_github.com": {
+      "url": "https://github.com/yudaocode/yudao-spring-ai.git"
+    },
+    "ali_github.com": {
+      "url": "https://github.com/yudaocode/yudao-spring-ai-alibaba.git"
+    },
+    "bootref": {
+      "url": "https://github.com/spring-projects/spring-boot.git"
+    }
+  },
+  "note": "公开索引；非原件。原始查询、完整响应与本机材料不发布。",
+  "developer_receipt_sha256": "872f74e380d531e0511159676da28481476e68a39fddde61c66907572f419c19"
+}
