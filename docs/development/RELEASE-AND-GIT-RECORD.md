@@ -20,6 +20,8 @@ git ls-remote --heads origin refs/heads/docs/t01-product-plan
 
 ## 每轮 Git 门禁
 
+**2026-12-02，T02 启动交付范围。** 上一轮后端 `docs/t01-product-plan` 实际推送并回读 `119a5006c9eb5eaaf9060562c7b09c0779e587e0`。从该提交另建隔离工作区 `dev/t02-technical-admission`。本次仅提交 V1.0 指令、原编号状态与调度记录；不把此管理提交填为四项技术任务的实现 SHA。前端 `main` 输入与远端回读均为 `ffe3dfc35e63a9396f77233b0751ff84b5f04810`，未改动前端源码，不作空提交或推送。启动提交可由 `git log --diff-filter=A -1 --format=%H -- docs/development/ROLLING-EXECUTION-V1.md` 定位。普通 push 后用 `git ls-remote --heads origin refs/heads/dev/t02-technical-admission` 核对同一分支；真实回执另记，不预填成功。
+
 1. 查看双仓真实根、branch、HEAD、索引和未跟踪文件；核准 origin 的 fetch/push 目标，不输出认证信息。遇到未知修改先保护，禁止 reset/clean 清场。
 2. 用 Task/需求、受权文件白名单和通过验证的精确内容定义提交；查新增业务 SQL 与测试目录、敏感材料、物理/暂存内容。只暂存允许文件，核对 staged 文件集和 `git diff --cached --check`。
 3. 独立 QA 结论与 Git 交付分离。允许明确标识的失败备份，不能称合格候选。commit 后核 parent、实际文件范围、blob；普通 push 到精确目标。禁止 force push、自动 rebase、自动 merge，不自行打 tag 或发布。

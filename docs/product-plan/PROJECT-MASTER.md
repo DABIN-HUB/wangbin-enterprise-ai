@@ -1,6 +1,6 @@
 # PROJECT-MASTER — 星核企业 AI 知识平台项目总纲
 
-**产品 ID：** `wangbin-enterprise-ai`，名称：StarCore Enterprise AI / 星核企业 AI 知识平台。产品所有者：用户；开发负责人：Hermes。阶段 T00 收尾已完成交付复核、待所有者审核；当前 **T01-REQUIREMENTS-AND-ARCHITECTURE（规划审核稿）**。T02 未授权，不实施业务功能。
+**产品 ID：** `wangbin-enterprise-ai`，名称：StarCore Enterprise AI / 星核企业 AI 知识平台。产品所有者：用户；开发负责人：Hermes。当前阶段为 **T02 技术准入**。2026-12-02 所有者以 T01 为唯一需求基线，发布[滚动执行指令 V1.0](../development/ROLLING-EXECUTION-V1.md)；技术验证不等于生产批准。进度和已验证范围见[开发状态](../development/DEVELOPMENT-STATUS.md)。以下规划及 T01 当时的交付结论保留，不替代当前总账。
 
 ## 一、产品定位与最终范围
 
