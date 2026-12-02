@@ -218,7 +218,7 @@
 |---|---|---|---|---|---|
 | DEV-TECH-004-01 | 复现并归类类型债 | 按锁文件、Node/pnpm 版本运行原生 ts:check，留未过滤诊断，按码和目录归并 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `31f05d2fb491cb6fe397b8bee1bc15d5a764c842`（[复现 QA](evidence/t02/DEV-TECH-004-01/qa.md)）；前端输入 `ffe3dfc35e63a9396f77233b0751ff84b5f04810`，无修复提交 |
 | DEV-TECH-004-02 | 处理主类缺失符号 | 对 TS2304 逐簇定位引用/声明边界，小批复核前后计数，不假设单一根因 | DEV-TECH-004-01 | COMPLETED | 前端 `ff3979a93cb959ac1e33298b91a5da298c3c6b7b`；后端证据 `8d2335197516ddb5307a8d429aa9f4513f1568cf`（[独立 QA](evidence/t02/DEV-TECH-004-02/qa.md)） |
-| DEV-TECH-004-03 | 处理剩余类型债与准入 | 复核其他诊断及回归，原生 ts:check 成功且 lint/build 不被替代 | DEV-TECH-004-02 | IN_PROGRESS | — |
+| DEV-TECH-004-03 | 处理剩余类型债与准入 | 复核其他诊断及回归，原生 ts:check 成功且 lint/build 不被替代 | DEV-TECH-004-02 | BLOCKED | 被测前端 `ff3979a93cb959ac1e33298b91a5da298c3c6b7b`，本项无新前端实现；后端证据 `9a98edf4fa5d4bd722dc85d8d9fcee3d3602293a`（[独立 QA](evidence/t02/DEV-TECH-004-03/qa.md)：CLI PASS，6 条真实页面流程未测） |
 
 ### TECH-001 · P0 · T02 · BASE
 

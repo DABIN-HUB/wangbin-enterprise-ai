@@ -109,6 +109,8 @@
 
 ## 强制 ADR 双向追溯
 
+**T02 第三轮：** TECH-004 / AC-TECH-004 → [精确前端 Git 提交的命令行实测及页级阻断](../development/evidence/t02/DEV-TECH-004-03/qa.md)。修复不撤销原始失败记录；命令通过不代替真实交互，不改变母需求验收标准。
+
 **T02 第二轮：** TECH-004 → [缺失符号修复与独立对照](../development/evidence/t02/DEV-TECH-004-02/qa.md)（不含页面回归）；TECH-001 → [企业支持、升级和回退缺件](../development/evidence/t02/DEV-TECH-001-02/qa.md)。保留前轮记录，不改变 ADR 或母需求验收条件。
 
 **T02 首次工程取证（不变更上表的需求状态与 AC）：** TECH-001 → [固定坐标 QA](../development/evidence/t02/DEV-TECH-001-01/qa.md)；TECH-004 → [失败复现与分类 QA](../development/evidence/t02/DEV-TECH-004-01/qa.md)；TECH-005 → [固定发行物 QA](../development/evidence/t02/DEV-TECH-005-01/qa.md)；TECH-006 → [真实资源缺件 QA](../development/evidence/t02/DEV-TECH-006-01/qa.md)。三项技术取证通过，一项受阻；不是四项母需求已整体验收。工程状态以[唯一总账](../development/MASTER-TASK-BACKLOG.md)为准。

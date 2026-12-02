@@ -33,6 +33,10 @@ git ls-remote --heads origin refs/heads/docs/t01-product-plan
 
 阶段/Task；前后端仓库及分支；输入与实现 SHA；差异白名单；QA 证据与缺陷；普通 push 退出结果；完整远端 SHA 和观察时间；双仓工作区；上线状态（独立审批）。工程管理文档 SHA 与业务 Task 的实现 SHA 分栏记录。
 
+### T02 第三轮独立复核｜提交版门禁与页面回归条件
+
+第三轮 `DEV-TECH-004-03`：前端 `dev/t02-frontend-types` 未改文件、未新建提交，输入及回读远端均为 `ff3979a93cb959ac1e33298b91a5da298c3c6b7b`。后端 `dev/t02-technical-admission` 只交付本任务 6 份报告、摘要及指纹清单，普通 push 后于 2026-12-02 19:22:20 UTC+08:00 精确回读 `9a98edf4fa5d4bd722dc85d8d9fcee3d3602293a`。完整日志及含本机路径的原始回执留在仓外；没有代码合并、业务写入、部署或发布。
+
 ### T02 第二批独立复核｜前端修复与后端取证
 
 第二批双仓回执见下列快照（各时间 UTC+08:00，均为普通 push 后精确回读，不是发布）：
