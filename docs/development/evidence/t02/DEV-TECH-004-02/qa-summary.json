@@ -1,0 +1,857 @@
+{
+  "task": "DEV-TECH-004-02 independent QA",
+  "verdict": {
+    "DEV-TECH-004-02": "PASS (only this uncommitted candidate and contract)",
+    "code_quality": "PASS (scoped; resolver overwrite limitation)",
+    "native_types_cold_repeat": "PASS",
+    "native_lints_and_build": "PASS",
+    "QA-001": "OPEN; not a closure retest",
+    "DEV-TECH-004-03": "not adjudicated",
+    "page_runtime_node22_release": "NOT_TESTED"
+  },
+  "base": {
+    "base": "ffe3dfc35e63a9396f77233b0751ff84b5f04810",
+    "tree": "7374b3046e53987a19e1bb2f604ba933402b5c42",
+    "archive": "85e260bbf7c58aa1ba6383ff81fbd03990a493fc26c61ff6aa886d46bfc555ea",
+    "lock": "0779d595fa2a7c62772b25c1bf9dff02a736a728d853aa6facca6046515f02a8",
+    "base_files": 3558,
+    "candidate_diff": [
+      "build/vite/autoImports.mjs",
+      "build/vite/generateAutoImports.mjs",
+      "build/vite/index.ts",
+      "package.json",
+      "src/views/ai1/creation/drama/project/form/index.vue",
+      "src/views/ai1/skill/file/SkillFileTree.vue",
+      "src/views/ai1/skill/file/index.vue",
+      "src/views/bpm/oa/leave/index.vue",
+      "src/views/iot/alert/record/index.vue",
+      "src/views/mes/wm/warehouse/location/LocationForm.vue",
+      "src/views/pms/kb/document/KnowledgeLibrarySidebar.vue"
+    ],
+    "base_fingerprint": "5cf6710831900ef3c1eea5267a1941f7962cd028a3e80830f8b81f7156249c6e",
+    "candidate_fingerprint": "af1aca554bf626d99fa4c839132c67f9269dd68a772867b3c62b94bc6e22076d",
+    "contract_blob": "7d2c827ba90c0136ae788b001b6bfa792129692e"
+  },
+  "versions": {
+    "vue-tsc": "3.3.9",
+    "typescript": "6.0.3",
+    "vue": "3.5.41",
+    "vite": "8.2.1",
+    "rollup": "4.60.3",
+    "unplugin-auto-import": "21.0.0",
+    "unplugin-vue-components": "32.0.0",
+    "element-plus": "2.14.4",
+    "node": "v24.22.0",
+    "pnpm": "10.28.0"
+  },
+  "manifest": {
+    "package.json": "7d510c432bcb2590239c2823169f6edce76e05956d3b33b4c153f760f1b1f5a1",
+    "build/vite/autoImports.mjs": "85c04f292c4b5fd609ebf346745e4e45d183e4f867c7a152ee7d3cbde78276a0",
+    "build/vite/generateAutoImports.mjs": "d3c1b0676b7f291f4f668daf2c07d2f933d28a66219049b8588e181b6bcdc320",
+    "build/vite/index.ts": "06c91a8f19802f1971f07a8192b19b80df4f0a07ffeadcc22b284ba5b56a24c3",
+    "src/views/ai1/creation/drama/project/form/index.vue": "369f46f1320ae94295ad83136d14b3fabe2b2355ffc44ff403b7b3456220ffd1",
+    "src/views/ai1/skill/file/index.vue": "74b2d02da5af3f8c61dca9ef8e5766fd65f77cc0f1ab3802cc42cba78f7abb8c",
+    "src/views/ai1/skill/file/SkillFileTree.vue": "c7248b134a3c8283ca436f8313c1f3d444e2ae0960097a3dccc6e2c7f40e4aa9",
+    "src/views/bpm/oa/leave/index.vue": "143508cfdf2bcb3bc414385fcc0420d12eb29bc1a78ffc1037d19e6fa792f612",
+    "src/views/iot/alert/record/index.vue": "de7550a17f0721f0be0f72d24329e625b9aec7e25299b5480b1744ed3d797ede",
+    "src/views/mes/wm/warehouse/location/LocationForm.vue": "5dc690fb425be39944ba86f552a41960aa1644e73ee7238e5a941cddadc54142",
+    "src/views/pms/kb/document/KnowledgeLibrarySidebar.vue": "068cc2982d8b23b32c9558d8aa5d7c61d410774f994d0b90c5b2441a845a5fc0"
+  },
+  "aggregate": "e530fafb727c779d41f3ab5982beb2c629aa0487e81f903999968d787958ea0e",
+  "aggregate_encoding": "sorted path<TAB>raw_sha256<LF>, UTF-8",
+  "input_dev_summary_sha256": "9fb46fdb3a62d399aba365d4cbf7d4dafaf198d384090ca95fd5d13430949ecf",
+  "audit": {
+    "stats": {
+      "A": {
+        "total": 16892,
+        "files": 1951,
+        "by_code": {
+          "TS2304": 16840,
+          "TS18048": 1,
+          "TS2339": 14,
+          "TS2345": 9,
+          "TS18046": 24,
+          "TS2554": 1,
+          "TS2322": 2,
+          "TS2538": 1
+        },
+        "by_name": {
+          "computed": 1564,
+          "ref": 9448,
+          "nextTick": 294,
+          "watch": 579,
+          "provide": 31,
+          "onMounted": 842,
+          "onBeforeUnmount": 92,
+          "reactive": 1158,
+          "toRaw": 51,
+          "inject": 63,
+          "useMessage": 1082,
+          "defineComponent": 8,
+          "toRef": 4,
+          "unref": 316,
+          "useAttrs": 32,
+          "onUnmounted": 11,
+          "watchEffect": 5,
+          "useI18n": 673,
+          "useSlots": 2,
+          "defineAsyncComponent": 11,
+          "shallowRef": 17,
+          "onActivated": 35,
+          "Ref": 51,
+          "useRouter": 240,
+          "toRefs": 1,
+          "getCurrentInstance": 6,
+          "onBeforeMount": 1,
+          "useRoute": 94,
+          "onBeforeRouteLeave": 3,
+          "onBeforeRouteUpdate": 1,
+          "ElMessageBox": 8,
+          "onDeactivated": 14,
+          "PropType": 23,
+          "h": 1,
+          "required": 73,
+          "ElTree": 1,
+          "markRaw": 4,
+          "readonly": 1
+        },
+        "by_module": {
+          "src": {
+            "TS2304": 2
+          },
+          "src/components": {
+            "TS2304": 982,
+            "TS18048": 1,
+            "TS2339": 1,
+            "TS2345": 1
+          },
+          "src/config": {
+            "TS2304": 3
+          },
+          "src/directives": {
+            "TS2304": 2
+          },
+          "src/hooks": {
+            "TS2304": 1
+          },
+          "src/layout": {
+            "TS2304": 285
+          },
+          "src/utils": {
+            "TS2304": 3
+          },
+          "src/views/ai1": {
+            "TS2304": 1559,
+            "TS2339": 4,
+            "TS18046": 1,
+            "TS2554": 1,
+            "TS2322": 2
+          },
+          "src/views/bpm": {
+            "TS2304": 471,
+            "TS2538": 1
+          },
+          "src/views/crm": {
+            "TS2304": 875
+          },
+          "src/views/erp": {
+            "TS2304": 724
+          },
+          "src/views/Error": {
+            "TS2304": 3
+          },
+          "src/views/fms": {
+            "TS2304": 749,
+            "TS2345": 2,
+            "TS2339": 4
+          },
+          "src/views/Home": {
+            "TS2304": 18
+          },
+          "src/views/hrm": {
+            "TS2304": 1396,
+            "TS2339": 4
+          },
+          "src/views/IFrame": {
+            "TS2304": 2
+          },
+          "src/views/im": {
+            "TS2304": 250
+          },
+          "src/views/infra": {
+            "TS2304": 461
+          },
+          "src/views/iot": {
+            "TS2304": 668,
+            "TS18046": 8
+          },
+          "src/views/Login": {
+            "TS2304": 102
+          },
+          "src/views/mall": {
+            "TS2304": 1068
+          },
+          "src/views/member": {
+            "TS2304": 238
+          },
+          "src/views/mes": {
+            "TS2304": 2861,
+            "TS18046": 4
+          },
+          "src/views/mp": {
+            "TS2304": 226
+          },
+          "src/views/oa": {
+            "TS2304": 1142
+          },
+          "src/views/pay": {
+            "TS2304": 177
+          },
+          "src/views/pms": {
+            "TS2304": 703,
+            "TS2339": 1
+          },
+          "src/views/Profile": {
+            "TS2304": 27
+          },
+          "src/views/Redirect": {
+            "TS2304": 2
+          },
+          "src/views/report": {
+            "TS2304": 911,
+            "TS2345": 1
+          },
+          "src/views/system": {
+            "TS2304": 575
+          },
+          "src/views/wms": {
+            "TS2304": 354,
+            "TS2345": 5,
+            "TS18046": 11
+          }
+        },
+        "continuations": 13,
+        "wrappers": [
+          1,
+          2,
+          3,
+          4,
+          16910
+        ],
+        "ordered_stream_sha256": "ede48db2f241acb0eb408eef41b246ffdeae74428cf10dba7f750f2aae656cab",
+        "lines": 16910,
+        "raw_sha256": "a77dc583c8dda485169c034d4f190b7b214f206304fecf095903cdf9c06ec971"
+      },
+      "B": {
+        "total": 9,
+        "files": 7,
+        "by_code": {
+          "TS2304": 9
+        },
+        "by_name": {
+          "ElMessageBox": 8,
+          "ElTree": 1
+        },
+        "by_module": {
+          "src/views/ai1": {
+            "TS2304": 4
+          },
+          "src/views/bpm": {
+            "TS2304": 1
+          },
+          "src/views/iot": {
+            "TS2304": 1
+          },
+          "src/views/mes": {
+            "TS2304": 2
+          },
+          "src/views/pms": {
+            "TS2304": 1
+          }
+        },
+        "continuations": 0,
+        "wrappers": [
+          1,
+          2,
+          3,
+          4,
+          14
+        ],
+        "ordered_stream_sha256": "719a0030f1c30a0214b09d0c6fed4c2853a20cbc6f16841e514fe9fd4f322b97",
+        "lines": 14,
+        "raw_sha256": "61ce61f5ce19b18cf931715216f0923cd4aad3b24fe0c9fb28bc68d143ee4449"
+      },
+      "cold": {
+        "total": 0,
+        "files": 0,
+        "by_code": {},
+        "by_name": {},
+        "by_module": {},
+        "continuations": 0,
+        "wrappers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ordered_stream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lines": 4,
+        "raw_sha256": "9dc62ecbe694b33d2638929a69917801c926387d7c40064d2c64dfd891098601"
+      },
+      "repeat": {
+        "total": 0,
+        "files": 0,
+        "by_code": {},
+        "by_name": {},
+        "by_module": {},
+        "continuations": 0,
+        "wrappers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ordered_stream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lines": 4,
+        "raw_sha256": "9dc62ecbe694b33d2638929a69917801c926387d7c40064d2c64dfd891098601"
+      }
+    },
+    "clusters": {
+      "Vue value": {
+        "names": [
+          "computed",
+          "defineAsyncComponent",
+          "defineComponent",
+          "getCurrentInstance",
+          "h",
+          "inject",
+          "markRaw",
+          "nextTick",
+          "onActivated",
+          "onBeforeMount",
+          "onBeforeUnmount",
+          "onDeactivated",
+          "onMounted",
+          "onUnmounted",
+          "provide",
+          "reactive",
+          "readonly",
+          "ref",
+          "shallowRef",
+          "toRaw",
+          "toRef",
+          "toRefs",
+          "unref",
+          "useAttrs",
+          "useSlots",
+          "watch",
+          "watchEffect"
+        ],
+        "counts": {
+          "A": 14591,
+          "B": 0,
+          "cold": 0,
+          "repeat": 0
+        }
+      },
+      "Project value": {
+        "names": [
+          "required",
+          "useI18n",
+          "useMessage"
+        ],
+        "counts": {
+          "A": 1828,
+          "B": 0,
+          "cold": 0,
+          "repeat": 0
+        }
+      },
+      "Vue type": {
+        "names": [
+          "PropType",
+          "Ref"
+        ],
+        "counts": {
+          "A": 74,
+          "B": 0,
+          "cold": 0,
+          "repeat": 0
+        }
+      },
+      "Router value": {
+        "names": [
+          "onBeforeRouteLeave",
+          "onBeforeRouteUpdate",
+          "useRoute",
+          "useRouter"
+        ],
+        "counts": {
+          "A": 338,
+          "B": 0,
+          "cold": 0,
+          "repeat": 0
+        }
+      },
+      "ElMessageBox": {
+        "names": [
+          "ElMessageBox"
+        ],
+        "counts": {
+          "A": 8,
+          "B": 8,
+          "cold": 0,
+          "repeat": 0
+        }
+      },
+      "ElTree": {
+        "names": [
+          "ElTree"
+        ],
+        "counts": {
+          "A": 1,
+          "B": 1,
+          "cold": 0,
+          "repeat": 0
+        }
+      }
+    },
+    "changes": {
+      "A->B": {
+        "kept": 9,
+        "removed": 16883,
+        "added": 0,
+        "removed_codes": {
+          "TS2304": 16831,
+          "TS18048": 1,
+          "TS2339": 14,
+          "TS2345": 9,
+          "TS18046": 24,
+          "TS2554": 1,
+          "TS2322": 2,
+          "TS2538": 1
+        },
+        "added_codes": {}
+      },
+      "B->cold": {
+        "kept": 0,
+        "removed": 9,
+        "added": 0,
+        "removed_codes": {
+          "TS2304": 9
+        },
+        "added_codes": {}
+      },
+      "cold->repeat": {
+        "kept": 0,
+        "removed": 0,
+        "added": 0,
+        "removed_codes": {},
+        "added_codes": {}
+      }
+    },
+    "remaining": [
+      [
+        "src/views/ai1/creation/drama/project/form/index.vue",
+        222,
+        29,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/ai1/skill/file/index.vue",
+        84,
+        11,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/ai1/skill/file/SkillFileTree.vue",
+        205,
+        29,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/ai1/skill/file/SkillFileTree.vue",
+        231,
+        29,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/bpm/oa/leave/index.vue",
+        242,
+        27,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/iot/alert/record/index.vue",
+        279,
+        44,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/mes/wm/warehouse/location/LocationForm.vue",
+        237,
+        11,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/mes/wm/warehouse/location/LocationForm.vue",
+        248,
+        11,
+        "TS2304",
+        "Cannot find name 'ElMessageBox'.",
+        []
+      ],
+      [
+        "src/views/pms/kb/document/KnowledgeLibrarySidebar.vue",
+        162,
+        41,
+        "TS2304",
+        "Cannot find name 'ElTree'.",
+        []
+      ]
+    ],
+    "comparison_dev": {
+      "A": {
+        "same_order": true,
+        "same_length": true,
+        "different_lines": [
+          2
+        ]
+      },
+      "B": {
+        "same_order": true,
+        "same_length": true,
+        "different_lines": [
+          2
+        ]
+      },
+      "cold": {
+        "same_order": true,
+        "same_length": true,
+        "different_lines": [
+          2
+        ]
+      },
+      "repeat": {
+        "same_order": true,
+        "same_length": true,
+        "different_lines": [
+          2
+        ]
+      }
+    },
+    "comparison_previous_QA_A": {
+      "same_order": true,
+      "same_length": true,
+      "different_lines": [
+        2
+      ]
+    }
+  },
+  "static": {
+    "consumer_checks": {
+      "src/views/ai1/creation/drama/project/form/index.vue": {
+        "import_line": 81,
+        "symbol": "ElMessageBox",
+        "baseline_coordinates": [
+          [
+            222,
+            29
+          ]
+        ],
+        "unchanged_outside_import": true
+      },
+      "src/views/ai1/skill/file/index.vue": {
+        "import_line": 43,
+        "symbol": "ElMessageBox",
+        "baseline_coordinates": [
+          [
+            84,
+            11
+          ]
+        ],
+        "unchanged_outside_import": true
+      },
+      "src/views/ai1/skill/file/SkillFileTree.vue": {
+        "import_line": 85,
+        "symbol": "ElMessageBox",
+        "baseline_coordinates": [
+          [
+            205,
+            29
+          ],
+          [
+            231,
+            29
+          ]
+        ],
+        "unchanged_outside_import": true
+      },
+      "src/views/bpm/oa/leave/index.vue": {
+        "import_line": 165,
+        "symbol": "ElMessageBox",
+        "baseline_coordinates": [
+          [
+            242,
+            27
+          ]
+        ],
+        "unchanged_outside_import": true
+      },
+      "src/views/iot/alert/record/index.vue": {
+        "import_line": 191,
+        "symbol": "ElMessageBox",
+        "baseline_coordinates": [
+          [
+            279,
+            44
+          ]
+        ],
+        "unchanged_outside_import": true
+      },
+      "src/views/mes/wm/warehouse/location/LocationForm.vue": {
+        "import_line": 114,
+        "symbol": "ElMessageBox",
+        "baseline_coordinates": [
+          [
+            237,
+            11
+          ],
+          [
+            248,
+            11
+          ]
+        ],
+        "unchanged_outside_import": true
+      },
+      "src/views/pms/kb/document/KnowledgeLibrarySidebar.vue": {
+        "import_line": 140,
+        "symbol": "ElTree",
+        "baseline_coordinates": [
+          [
+            162,
+            41
+          ]
+        ],
+        "unchanged_outside_import": true
+      }
+    },
+    "baseline_type_command": "node --max_old_space_size=8192 ./node_modules/vue-tsc/bin/vue-tsc.js --noEmit --incremental --tsBuildInfoFile node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo",
+    "native_scripts": {
+      "ts:check": "node build/vite/generateAutoImports.mjs && node --max_old_space_size=8192 ./node_modules/vue-tsc/bin/vue-tsc.js --noEmit --incremental --tsBuildInfoFile node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo",
+      "lint:eslint:check": "eslint ./src --cache --cache-location node_modules/.cache/eslint/",
+      "lint:style:check": "stylelint \"./src/**/*.{vue,less,postcss,css,scss}\" --cache --cache-location node_modules/.cache/stylelint/",
+      "lint:format:check": "prettier --check --cache --cache-location node_modules/.cache/prettier/.prettier-cache \"src/**/*.{js,ts,json,tsx,css,less,scss,vue,html,md}\" \"*.config.{js,mjs,ts}\" \"build/**/*.{js,ts}\" \"types/**/*.ts\"",
+      "build:prod": "node --max_old_space_size=8192 ./node_modules/vite/bin/vite.js build --mode prod"
+    },
+    "unchanged_inputs": {
+      ".gitignore": "3cff41db407a8d538f5c5dafb647b280108760e314e65e2fae967de7a4e5827e",
+      "tsconfig.json": "142c3333a523872bffe0c88f341af0978610554e5424bde6733ffa886ff66ec9",
+      "pnpm-lock.yaml": "0779d595fa2a7c62772b25c1bf9dff02a736a728d853aa6facca6046515f02a8",
+      "pnpm-workspace.yaml": "090062e9248ba82753903765f2154b652eabeb41a47bddaa6b7393ad2b924640",
+      "eslint.config.mjs": "c6646ff4642883e3b6305e91d74b5a85a951c9c17038f9e8683d2a2c881a9ad9",
+      "prettier.config.js": "4bee645b7996bd8a231026f4d01a006840fb56c6affd05ff7858a4416249290e",
+      "stylelint.config.js": "567f9d07b196c26a97e84978c44f3fda0c75f06fc47b6463b3a3c545238d39f1",
+      "vite.config.ts": "663e7d3ad898cb3afe388bd98e8884eb949518a44aa4a0b792e3ba4a7882d37d"
+    },
+    "project_exports": {
+      "@/hooks/web/useI18n": "useI18n",
+      "@/hooks/web/useMessage": "useMessage",
+      "@/hooks/web/useTable": "useTable",
+      "@/utils/formRules": "required",
+      "@/utils/dict": "DICT_TYPE"
+    },
+    "locked_source_review": {
+      "node_modules/unplugin-auto-import/dist/src-VZF9ZhCb.mjs": "ba02c32175dd30e094fa096c341ffa6b9228143351be61e8d834153865a7f341",
+      "node_modules/unplugin-vue-components/dist/resolvers.mjs": "f168589abf9fd1c3544339b225aef582d4965e4c33e4c384687dde34a0f8913b",
+      "node_modules/unplugin-element-plus/dist/src-C1__PwhY.mjs": "587d4934fe563300e952698d62e788867adbe00f7c4ec1cd41bae9b656b0cf66",
+      "node_modules/element-plus/es/components/tree/index.d.ts": "7a68bd410ffd0ee41700f2ed9dbb217f9da3112788238d2df172b985a94fd951",
+      "node_modules/element-plus/es/components/message-box/index.d.ts": "8ccdbd7565a0c917a078f387369491d42fec31b30672861396a15ebeaa27088c"
+    },
+    "contract_blobs": {
+      "docs/development/MASTER-TASK-BACKLOG.md": "7d2c827ba90c0136ae788b001b6bfa792129692e",
+      "docs/development/FRONTEND-DEVELOPMENT-STANDARDS.md": "68b2df1856868d0e38b70c8b99583c86ddcd8668",
+      "docs/development/QA-DEFECT-REGISTER.md": "f87e142a9a937002f3e27159fbfd413a8ef83bd9",
+      "docs/product-plan/PRODUCT-REQUIREMENTS.md": "6f5d1d5f8f0425619c2130e04b25e76bbb2be335",
+      "docs/product-plan/T01-ACCEPTANCE-PLAN.md": "47f0bfd4cdc224e5a5907eea3f90f43844456a64",
+      "docs/product-plan/TECHNICAL-BASELINE-OPTIONS.md": "dbebb32a49449da7eb638758d09cc12e04280c51",
+      "docs/development/evidence/t02/DEV-TECH-004-01/qa.md": "73493cc2d7713cafa04038b17c86c2c0d9f6134f"
+    }
+  },
+  "stages": {
+    "install-ab": {
+      "command": "pnpm install --offline --frozen-lockfile --ignore-scripts --store-dir <QA-store>",
+      "start": "2026-12-02T10:10:22+00:00",
+      "end": "2026-12-02T10:11:15+00:00",
+      "exit": 0,
+      "bytes": 5756,
+      "seconds": 52.93,
+      "sha256": "205e22f8c50e63ca3f8745bdf6287fbf6aca611e202a6f65b0a6fceca1b25128"
+    },
+    "A": {
+      "command": "pnpm run ts:check",
+      "start": "2026-12-02T10:11:17+00:00",
+      "end": "2026-12-02T10:12:44+00:00",
+      "exit": 2,
+      "bytes": 1706623,
+      "seconds": 86.5,
+      "sha256": "a77dc583c8dda485169c034d4f190b7b214f206304fecf095903cdf9c06ec971"
+    },
+    "generate-B": {
+      "command": "node <QA>/probe.mjs",
+      "start": "2026-12-02T10:12:46+00:00",
+      "end": "2026-12-02T10:12:47+00:00",
+      "exit": 0,
+      "bytes": 243,
+      "seconds": 1.2,
+      "sha256": "49e1fec4a08604da4c5c97a562711a2754a915a13616c8d140450c7c3abae7b5"
+    },
+    "B": {
+      "command": "pnpm run ts:check",
+      "start": "2026-12-02T10:12:48+00:00",
+      "end": "2026-12-02T10:14:21+00:00",
+      "exit": 2,
+      "bytes": 1235,
+      "seconds": 92.84,
+      "sha256": "61ce61f5ce19b18cf931715216f0923cd4aad3b24fe0c9fb28bc68d143ee4449"
+    },
+    "install-candidate": {
+      "command": "pnpm install --offline --frozen-lockfile --ignore-scripts --store-dir <QA-store>",
+      "start": "2026-12-02T10:14:23+00:00",
+      "end": "2026-12-02T10:15:11+00:00",
+      "exit": 0,
+      "bytes": 5444,
+      "seconds": 48.0,
+      "sha256": "a791d86ffe97ac84a417b912040300b76b85e3d29d51c02e5ae2bc8a25c2d303"
+    },
+    "cold": {
+      "command": "pnpm run ts:check",
+      "start": "2026-12-02T10:15:14+00:00",
+      "end": "2026-12-02T10:16:42+00:00",
+      "exit": 0,
+      "bytes": 318,
+      "seconds": 88.31,
+      "sha256": "9dc62ecbe694b33d2638929a69917801c926387d7c40064d2c64dfd891098601"
+    },
+    "repeat": {
+      "command": "pnpm run ts:check",
+      "start": "2026-12-02T10:16:44+00:00",
+      "end": "2026-12-02T10:17:22+00:00",
+      "exit": 0,
+      "bytes": 318,
+      "seconds": 38.04,
+      "sha256": "9dc62ecbe694b33d2638929a69917801c926387d7c40064d2c64dfd891098601"
+    },
+    "lint-eslint-check": {
+      "command": "pnpm run lint:eslint:check",
+      "start": "2026-12-02T10:17:23+00:00",
+      "end": "2026-12-02T10:18:19+00:00",
+      "exit": 0,
+      "bytes": 191,
+      "seconds": 55.35,
+      "sha256": "708a6fc9e4d860cac063ed54904067ef46ecc49775d9bf4217c3723945555ac0"
+    },
+    "lint-style-check": {
+      "command": "pnpm run lint:style:check",
+      "start": "2026-12-02T10:17:23+00:00",
+      "end": "2026-12-02T10:17:32+00:00",
+      "exit": 0,
+      "bytes": 231,
+      "seconds": 9.2,
+      "sha256": "0d6417fb3412195029e16cb0189b2a732f68679c0e7ab57ef3157d86ae6c0641"
+    },
+    "lint-format-check": {
+      "command": "pnpm run lint:format:check",
+      "start": "2026-12-02T10:17:33+00:00",
+      "end": "2026-12-02T10:18:44+00:00",
+      "exit": 0,
+      "bytes": 392,
+      "seconds": 71.1,
+      "sha256": "7a546cc1cb3b54551b5634a24f1c6b4ee43c2b3cc441d866b1143bcea9e96572"
+    },
+    "build-prod": {
+      "command": "pnpm run build:prod",
+      "start": "2026-12-02T10:18:44+00:00",
+      "end": "2026-12-02T10:19:44+00:00",
+      "exit": 0,
+      "bytes": 268374,
+      "seconds": 60.85,
+      "sha256": "ff9d2bb08643db04d4031fcbf8ebdc5474c65416dcf0f9da892f895f578ad5dd"
+    }
+  },
+  "generation": {
+    "before-A": {
+      "src/types/auto-imports.d.ts": null,
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": null
+    },
+    "after-A": {
+      "src/types/auto-imports.d.ts": null,
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "156bbb66791fba874a22b7777bfef60ceca54012134ac119be357e8db8beadf7"
+    },
+    "before-B": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": null
+    },
+    "after-B": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "8c2f81ffddb728dbe4991918ef79dd009266c42554fd4cf7d57643ba803c37bf"
+    },
+    "before-cold": {
+      "src/types/auto-imports.d.ts": null,
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": null
+    },
+    "after-cold": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "f781b289e23898d2947c6e9e8bbc7ab3e198e882185c58c25ac7b0e633888f1f"
+    },
+    "before-repeat": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "f781b289e23898d2947c6e9e8bbc7ab3e198e882185c58c25ac7b0e633888f1f"
+    },
+    "after-repeat": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "f781b289e23898d2947c6e9e8bbc7ab3e198e882185c58c25ac7b0e633888f1f"
+    }
+  },
+  "checks": {
+    "actual_final_source_delta_vs_candidate": [
+      "src/types/auto-imports.d.ts"
+    ],
+    "lock_final": "0779d595fa2a7c62772b25c1bf9dff02a736a728d853aa6facca6046515f02a8",
+    "build_index_sha256": "f1557e5ecf91500939d7736fa2f32deb67c7adc11d9d1f310320fc3e3ea6131c",
+    "warnings_build_lines": {
+      "Vite future native config loader": [
+        5
+      ],
+      "NODE_ENV=production in env file": [
+        13
+      ],
+      "chunk size above 2000 kB": [
+        3018
+      ]
+    }
+  },
+  "exportNote": "公开摘要：私用证据位置和取证脚本索引未随附。"
+}

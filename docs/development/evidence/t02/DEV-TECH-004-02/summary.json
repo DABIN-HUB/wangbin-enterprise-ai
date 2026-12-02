@@ -1,0 +1,664 @@
+{
+  "task": "DEV-TECH-004-02",
+  "verdict": "Developer native gates PASS; independent QA and task closure pending",
+  "source": {
+    "base": "ffe3dfc35e63a9396f77233b0751ff84b5f04810",
+    "branch": "dev/t02-frontend-types",
+    "tree": "7374b3046e53987a19e1bb2f604ba933402b5c42",
+    "archive": "85e260bbf7c58aa1ba6383ff81fbd03990a493fc26c61ff6aa886d46bfc555ea",
+    "lock": "0779d595fa2a7c62772b25c1bf9dff02a736a728d853aa6facca6046515f02a8",
+    "versions": {
+      "vue-tsc": "3.3.9",
+      "typescript": "6.0.3",
+      "vue": "3.5.41",
+      "vite": "8.2.1",
+      "rollup": "4.60.3",
+      "unplugin-auto-import": "21.0.0",
+      "unplugin-vue-components": "32.0.0",
+      "element-plus": "2.14.4",
+      "node": "v24.22.0",
+      "pnpm": "10.28.0"
+    },
+    "initial_status": ""
+  },
+  "uncommitted_raw_sha256": {
+    "build/vite/autoImports.mjs": "85c04f292c4b5fd609ebf346745e4e45d183e4f867c7a152ee7d3cbde78276a0",
+    "build/vite/generateAutoImports.mjs": "d3c1b0676b7f291f4f668daf2c07d2f933d28a66219049b8588e181b6bcdc320",
+    "build/vite/index.ts": "06c91a8f19802f1971f07a8192b19b80df4f0a07ffeadcc22b284ba5b56a24c3",
+    "package.json": "7d510c432bcb2590239c2823169f6edce76e05956d3b33b4c153f760f1b1f5a1",
+    "src/views/ai1/creation/drama/project/form/index.vue": "369f46f1320ae94295ad83136d14b3fabe2b2355ffc44ff403b7b3456220ffd1",
+    "src/views/ai1/skill/file/SkillFileTree.vue": "c7248b134a3c8283ca436f8313c1f3d444e2ae0960097a3dccc6e2c7f40e4aa9",
+    "src/views/ai1/skill/file/index.vue": "74b2d02da5af3f8c61dca9ef8e5766fd65f77cc0f1ab3802cc42cba78f7abb8c",
+    "src/views/bpm/oa/leave/index.vue": "143508cfdf2bcb3bc414385fcc0420d12eb29bc1a78ffc1037d19e6fa792f612",
+    "src/views/iot/alert/record/index.vue": "de7550a17f0721f0be0f72d24329e625b9aec7e25299b5480b1744ed3d797ede",
+    "src/views/mes/wm/warehouse/location/LocationForm.vue": "5dc690fb425be39944ba86f552a41960aa1644e73ee7238e5a941cddadc54142",
+    "src/views/pms/kb/document/KnowledgeLibrarySidebar.vue": "068cc2982d8b23b32c9558d8aa5d7c61d410774f994d0b90c5b2441a845a5fc0"
+  },
+  "owned_aggregate_sha256": "e530fafb727c779d41f3ab5982beb2c629aa0487e81f903999968d787958ea0e",
+  "aggregate_encoding": "sorted relative paths: path<TAB>raw_sha256<LF>, UTF-8",
+  "diagnostics": {
+    "A": {
+      "total": 16892,
+      "files": 1951,
+      "by_code": {
+        "TS2304": 16840,
+        "TS18048": 1,
+        "TS2339": 14,
+        "TS2345": 9,
+        "TS18046": 24,
+        "TS2554": 1,
+        "TS2322": 2,
+        "TS2538": 1
+      },
+      "by_name": {
+        "computed": 1564,
+        "ref": 9448,
+        "nextTick": 294,
+        "watch": 579,
+        "provide": 31,
+        "onMounted": 842,
+        "onBeforeUnmount": 92,
+        "reactive": 1158,
+        "toRaw": 51,
+        "inject": 63,
+        "useMessage": 1082,
+        "defineComponent": 8,
+        "toRef": 4,
+        "unref": 316,
+        "useAttrs": 32,
+        "onUnmounted": 11,
+        "watchEffect": 5,
+        "useI18n": 673,
+        "useSlots": 2,
+        "defineAsyncComponent": 11,
+        "shallowRef": 17,
+        "onActivated": 35,
+        "Ref": 51,
+        "useRouter": 240,
+        "toRefs": 1,
+        "getCurrentInstance": 6,
+        "onBeforeMount": 1,
+        "useRoute": 94,
+        "onBeforeRouteLeave": 3,
+        "onBeforeRouteUpdate": 1,
+        "ElMessageBox": 8,
+        "onDeactivated": 14,
+        "PropType": 23,
+        "h": 1,
+        "required": 73,
+        "ElTree": 1,
+        "markRaw": 4,
+        "readonly": 1
+      },
+      "by_module": {
+        "src": {
+          "TS2304": 2
+        },
+        "src/components": {
+          "TS2304": 982,
+          "TS18048": 1,
+          "TS2339": 1,
+          "TS2345": 1
+        },
+        "src/config": {
+          "TS2304": 3
+        },
+        "src/directives": {
+          "TS2304": 2
+        },
+        "src/hooks": {
+          "TS2304": 1
+        },
+        "src/layout": {
+          "TS2304": 285
+        },
+        "src/utils": {
+          "TS2304": 3
+        },
+        "src/views/ai1": {
+          "TS2304": 1559,
+          "TS2339": 4,
+          "TS18046": 1,
+          "TS2554": 1,
+          "TS2322": 2
+        },
+        "src/views/bpm": {
+          "TS2304": 471,
+          "TS2538": 1
+        },
+        "src/views/crm": {
+          "TS2304": 875
+        },
+        "src/views/erp": {
+          "TS2304": 724
+        },
+        "src/views/Error": {
+          "TS2304": 3
+        },
+        "src/views/fms": {
+          "TS2304": 749,
+          "TS2345": 2,
+          "TS2339": 4
+        },
+        "src/views/Home": {
+          "TS2304": 18
+        },
+        "src/views/hrm": {
+          "TS2304": 1396,
+          "TS2339": 4
+        },
+        "src/views/IFrame": {
+          "TS2304": 2
+        },
+        "src/views/im": {
+          "TS2304": 250
+        },
+        "src/views/infra": {
+          "TS2304": 461
+        },
+        "src/views/iot": {
+          "TS2304": 668,
+          "TS18046": 8
+        },
+        "src/views/Login": {
+          "TS2304": 102
+        },
+        "src/views/mall": {
+          "TS2304": 1068
+        },
+        "src/views/member": {
+          "TS2304": 238
+        },
+        "src/views/mes": {
+          "TS2304": 2861,
+          "TS18046": 4
+        },
+        "src/views/mp": {
+          "TS2304": 226
+        },
+        "src/views/oa": {
+          "TS2304": 1142
+        },
+        "src/views/pay": {
+          "TS2304": 177
+        },
+        "src/views/pms": {
+          "TS2304": 703,
+          "TS2339": 1
+        },
+        "src/views/Profile": {
+          "TS2304": 27
+        },
+        "src/views/Redirect": {
+          "TS2304": 2
+        },
+        "src/views/report": {
+          "TS2304": 911,
+          "TS2345": 1
+        },
+        "src/views/system": {
+          "TS2304": 575
+        },
+        "src/views/wms": {
+          "TS2304": 354,
+          "TS2345": 5,
+          "TS18046": 11
+        }
+      },
+      "first": {
+        "TS2304": [
+          "src/App.vue",
+          13,
+          21,
+          "TS2304",
+          "Cannot find name 'computed'."
+        ],
+        "TS18048": [
+          "src/components/Icon/src/IconSelect.vue",
+          185,
+          82,
+          "TS18048",
+          "'selected' is possibly 'undefined'."
+        ],
+        "TS2339": [
+          "src/components/UploadFile/src/UploadFile.vue",
+          216,
+          21,
+          "TS2339",
+          "Property 'join' does not exist on type 'string | string[]'."
+        ],
+        "TS2345": [
+          "src/components/UploadFile/src/UploadImgs.vue",
+          173,
+          29,
+          "TS2345",
+          "Argument of type 'string[] | undefined' is not assignable to parameter of type 'string[]'."
+        ],
+        "TS18046": [
+          "src/views/ai1/creation/drama/project/form/AssetStep.vue",
+          272,
+          45,
+          "TS18046",
+          "'item' is of type 'unknown'."
+        ],
+        "TS2554": [
+          "src/views/ai1/creation/speech/my/components/SpeechDetailDrawer.vue",
+          168,
+          9,
+          "TS2554",
+          "Expected 1 arguments, but got 0."
+        ],
+        "TS2322": [
+          "src/views/ai1/knowledge/my/retrieval/index.vue",
+          444,
+          48,
+          "TS2322",
+          "Type '{}' is not assignable to type 'number'."
+        ],
+        "TS2538": [
+          "src/views/bpm/oa/leave/create.vue",
+          168,
+          14,
+          "TS2538",
+          "Type 'symbol' cannot be used as an index type."
+        ]
+      },
+      "native_exit": 2,
+      "log_sha256": "4e856c28a32d59d01ec06237cc69bd224fec581a83cb5c6a300135bddfeaa947",
+      "ordered_stream_sha256": "ede48db2f241acb0eb408eef41b246ffdeae74428cf10dba7f750f2aae656cab",
+      "continuation_lines": 13,
+      "wrapper_lines": [
+        1,
+        2,
+        3,
+        4,
+        16910
+      ]
+    },
+    "B": {
+      "total": 9,
+      "files": 7,
+      "by_code": {
+        "TS2304": 9
+      },
+      "by_name": {
+        "ElMessageBox": 8,
+        "ElTree": 1
+      },
+      "by_module": {
+        "src/views/ai1": {
+          "TS2304": 4
+        },
+        "src/views/bpm": {
+          "TS2304": 1
+        },
+        "src/views/iot": {
+          "TS2304": 1
+        },
+        "src/views/mes": {
+          "TS2304": 2
+        },
+        "src/views/pms": {
+          "TS2304": 1
+        }
+      },
+      "first": {
+        "TS2304": [
+          "src/views/ai1/creation/drama/project/form/index.vue",
+          222,
+          29,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ]
+      },
+      "native_exit": 2,
+      "log_sha256": "7a4e0a5c746cdd2d995b638ee9117268b9195f4e4ec3b4418976bac80f766b10",
+      "ordered_stream_sha256": "719a0030f1c30a0214b09d0c6fed4c2853a20cbc6f16841e514fe9fd4f322b97",
+      "continuation_lines": 0,
+      "wrapper_lines": [
+        1,
+        2,
+        3,
+        4,
+        14
+      ]
+    },
+    "cold": {
+      "total": 0,
+      "files": 0,
+      "by_code": {},
+      "by_name": {},
+      "by_module": {},
+      "first": {},
+      "native_exit": 0,
+      "log_sha256": "daa35e9aa9e096df22d55c0ce56b5498e3bf00729036c0c89df2e169d3236bdf",
+      "ordered_stream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "continuation_lines": 0,
+      "wrapper_lines": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "repeat": {
+      "total": 0,
+      "files": 0,
+      "by_code": {},
+      "by_name": {},
+      "by_module": {},
+      "first": {},
+      "native_exit": 0,
+      "log_sha256": "daa35e9aa9e096df22d55c0ce56b5498e3bf00729036c0c89df2e169d3236bdf",
+      "ordered_stream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "continuation_lines": 0,
+      "wrapper_lines": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "A->B": {
+      "identity": "file,line,column,code,first message and continuation lines, duplicates preserved",
+      "same": 9,
+      "added": 0,
+      "added_by_code": {},
+      "removed": 16883,
+      "removed_by_code": {
+        "TS18046": 24,
+        "TS18048": 1,
+        "TS2304": 16831,
+        "TS2322": 2,
+        "TS2339": 14,
+        "TS2345": 9,
+        "TS2538": 1,
+        "TS2554": 1
+      },
+      "new_non_TS2304_examples": [],
+      "residual_TS2304": [
+        [
+          "src/views/ai1/creation/drama/project/form/index.vue",
+          222,
+          29,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/ai1/skill/file/index.vue",
+          84,
+          11,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/ai1/skill/file/SkillFileTree.vue",
+          205,
+          29,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/ai1/skill/file/SkillFileTree.vue",
+          231,
+          29,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/bpm/oa/leave/index.vue",
+          242,
+          27,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/iot/alert/record/index.vue",
+          279,
+          44,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/mes/wm/warehouse/location/LocationForm.vue",
+          237,
+          11,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/mes/wm/warehouse/location/LocationForm.vue",
+          248,
+          11,
+          "TS2304",
+          "Cannot find name 'ElMessageBox'."
+        ],
+        [
+          "src/views/pms/kb/document/KnowledgeLibrarySidebar.vue",
+          162,
+          41,
+          "TS2304",
+          "Cannot find name 'ElTree'."
+        ]
+      ]
+    },
+    "B->cold": {
+      "identity": "file,line,column,code,first message and continuation lines, duplicates preserved",
+      "same": 0,
+      "added": 0,
+      "added_by_code": {},
+      "removed": 9,
+      "removed_by_code": {
+        "TS2304": 9
+      },
+      "new_non_TS2304_examples": [],
+      "residual_TS2304": []
+    },
+    "cold->repeat": {
+      "identity": "file,line,column,code,first message and continuation lines, duplicates preserved",
+      "same": 0,
+      "added": 0,
+      "added_by_code": {},
+      "removed": 0,
+      "removed_by_code": {},
+      "new_non_TS2304_examples": [],
+      "residual_TS2304": []
+    }
+  },
+  "generation": {
+    "cold-before": {
+      "src/types/auto-imports.d.ts": null,
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": null
+    },
+    "cold-after": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "f781b289e23898d2947c6e9e8bbc7ab3e198e882185c58c25ac7b0e633888f1f"
+    },
+    "repeat-before": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "f781b289e23898d2947c6e9e8bbc7ab3e198e882185c58c25ac7b0e633888f1f"
+    },
+    "repeat-after": {
+      "src/types/auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "src/types/auto-components.d.ts": null,
+      "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": "f781b289e23898d2947c6e9e8bbc7ab3e198e882185c58c25ac7b0e633888f1f"
+    }
+  },
+  "clusters_A_B": {
+    "Vue 值 API": [
+      27,
+      14591,
+      0
+    ],
+    "Vue 类型 Ref/PropType": [
+      2,
+      74,
+      0
+    ],
+    "Vue Router": [
+      4,
+      338,
+      0
+    ],
+    "项目 useMessage/useI18n/required": [
+      3,
+      1828,
+      0
+    ],
+    "Element Plus 值 ElMessageBox": [
+      1,
+      8,
+      8
+    ],
+    "Element Plus 类型查询 ElTree": [
+      1,
+      1,
+      1
+    ]
+  },
+  "native_commands": {
+    "install-A": {
+      "command": "pnpm install --offline --frozen-lockfile --ignore-scripts --store-dir <private-store>",
+      "log": "t402/install-A.log",
+      "exit": 0,
+      "seconds": 51.99,
+      "start": "2026-12-02T09:44:54+00:00",
+      "end": "2026-12-02T09:45:46+00:00",
+      "bytes": 5630,
+      "sha256": "6cfbd0994025bdc5244f4ddd5fc562a518b181c342e930d9c54097891d501de6"
+    },
+    "install-candidate": {
+      "command": "pnpm install --offline --frozen-lockfile --ignore-scripts --store-dir <private-store>",
+      "log": "t402/install-candidate.log",
+      "exit": 0,
+      "seconds": 45.59,
+      "start": "2026-12-02T09:55:37+00:00",
+      "end": "2026-12-02T09:56:22+00:00",
+      "bytes": 5382,
+      "sha256": "ead75eabf51431ccfe459c9c6a6782221270f76d2c13b0722efe9caf83d08737"
+    },
+    "generate-B": {
+      "command": "node <evidence>/probe.mjs",
+      "log": "t402/generate-B.log",
+      "exit": 0,
+      "seconds": 1.83,
+      "start": "2026-12-02T09:48:25+00:00",
+      "end": "2026-12-02T09:48:27+00:00",
+      "bytes": 276,
+      "sha256": "30f326713cb4f7c85ad6815aa9cf1a60a3a024196a73c8aca04e48072da02232"
+    },
+    "A": {
+      "command": "pnpm run ts:check",
+      "log": "t402/A.log",
+      "exit": 2,
+      "seconds": 92.11,
+      "start": "2026-12-02T09:45:49+00:00",
+      "end": "2026-12-02T09:47:21+00:00",
+      "bytes": 1706618,
+      "sha256": "4e856c28a32d59d01ec06237cc69bd224fec581a83cb5c6a300135bddfeaa947"
+    },
+    "B": {
+      "command": "pnpm run ts:check",
+      "log": "t402/B.log",
+      "exit": 2,
+      "seconds": 98.07,
+      "start": "2026-12-02T09:48:28+00:00",
+      "end": "2026-12-02T09:50:06+00:00",
+      "bytes": 1230,
+      "sha256": "7a4e0a5c746cdd2d995b638ee9117268b9195f4e4ec3b4418976bac80f766b10"
+    },
+    "cold": {
+      "command": "pnpm run ts:check",
+      "log": "t402/cold.log",
+      "exit": 0,
+      "seconds": 88.26,
+      "start": "2026-12-02T09:56:22+00:00",
+      "end": "2026-12-02T09:57:50+00:00",
+      "bytes": 321,
+      "sha256": "daa35e9aa9e096df22d55c0ce56b5498e3bf00729036c0c89df2e169d3236bdf"
+    },
+    "repeat": {
+      "command": "pnpm run ts:check",
+      "log": "t402/repeat.log",
+      "exit": 0,
+      "seconds": 36.59,
+      "start": "2026-12-02T09:57:52+00:00",
+      "end": "2026-12-02T09:58:29+00:00",
+      "bytes": 321,
+      "sha256": "daa35e9aa9e096df22d55c0ce56b5498e3bf00729036c0c89df2e169d3236bdf"
+    },
+    "lint-eslint-check": {
+      "command": "pnpm run lint:eslint:check",
+      "log": "t402/lint-eslint-check.log",
+      "exit": 0,
+      "seconds": 55.53,
+      "start": "2026-12-02T09:58:32+00:00",
+      "end": "2026-12-02T09:59:28+00:00",
+      "bytes": 194,
+      "sha256": "3d21f21e1a38a9537632b1c0d3c9b9ba4b29cf7faaad3a9a0c121a769cd8afa6"
+    },
+    "lint-style-check": {
+      "command": "pnpm run lint:style:check",
+      "log": "t402/lint-style-check.log",
+      "exit": 0,
+      "seconds": 9.38,
+      "start": "2026-12-02T09:58:32+00:00",
+      "end": "2026-12-02T09:58:42+00:00",
+      "bytes": 234,
+      "sha256": "87984ed6bc41f0953771da0c95157642eb9ec642875333a7b2fd1596d8507e34"
+    },
+    "lint-format-check": {
+      "command": "pnpm run lint:format:check",
+      "log": "t402/lint-format-check.log",
+      "exit": 0,
+      "seconds": 71.59,
+      "start": "2026-12-02T09:58:42+00:00",
+      "end": "2026-12-02T09:59:53+00:00",
+      "bytes": 395,
+      "sha256": "2c0dc8d56aae4f273654b912abc10ff2a0292cc86fbf7b5834f880354422ee96"
+    },
+    "build-prod": {
+      "command": "pnpm run build:prod",
+      "log": "t402/build-prod.log",
+      "exit": 0,
+      "seconds": 61.1,
+      "start": "2026-12-02T09:59:53+00:00",
+      "end": "2026-12-02T10:00:54+00:00",
+      "bytes": 268377,
+      "sha256": "8617fc632e1cbf49fa46eba068eb21e04aa375c7511615b020cc10dc8fd738f9"
+    }
+  },
+  "build_notes": [
+    "Vite 对未来 native config loader 的兼容性提示",
+    "构建模式的环境配置提示",
+    "压缩后部分 chunk 超过 2000 kB"
+  ],
+  "build_index_present": true,
+  "evidence_hashes": {
+    "t402/classification-A-B-cold-repeat.json": "b88048782b642161738c8ca69bd21bb21c0339a62e8ea5359fddd35499b87d94",
+    "t402/generation.json": "bb0d3cf57d1a6ef1f5b90d9fd591917a6dc4866f70346e8c36af980a717f4c4f",
+    "t402/B-input.json": "1a4b7395a0af73aac9978076964e4b90209f489da7959872ee30026e8dc2bd48",
+    "t402/B-auto-imports.d.ts": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+    "t402/worktree-raw-sha256.json": "5616611cab7c9104c08e6c049af68f0586d45efb22c19d788b5c56435b3bc104",
+    "run.py": "9987ff6de5ed3aabd30259058f5880ca662ccb1433356806697bf3598361e543",
+    "probe.mjs": "6ff181d7ad7b9833c832cbda95ab1eaa1d4e8329227c4fca65e3634fb42628d5",
+    "classify.py": "4e570bbb972dccdc442f4570856af6cd5b56b5c619944652ec822061a46ec7d5",
+    "report.py": "94bea6f60d9512c70578789538664c83d4e319ab78257aa49cad4ae3a9676c95"
+  },
+  "replay": [
+    "python run.py t402replay A",
+    "python run.py t402replay B",
+    "python run.py t402replay candidate",
+    "python classify.py t402replay A B cold repeat",
+    "python run.py t402replay gates",
+    "python report.py t402replay"
+  ],
+  "limits": [
+    "No fresh independent QA, page/browser, backend, release or Node 22 acceptance",
+    "No ledger or Git publication changes; no DEV-TECH-004-03 disposition",
+    "Component declarations were held absent; no assertion about all dev-generated template/component types."
+  ]
+}
