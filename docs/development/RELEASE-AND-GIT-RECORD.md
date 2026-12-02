@@ -33,7 +33,19 @@ git ls-remote --heads origin refs/heads/docs/t01-product-plan
 
 阶段/Task；前后端仓库及分支；输入与实现 SHA；差异白名单；QA 证据与缺陷；普通 push 退出结果；完整远端 SHA 和观察时间；双仓工作区；上线状态（独立审批）。工程管理文档 SHA 与业务 Task 的实现 SHA 分栏记录。
 
-### T02 首批独立复核｜后端逐项交付
+### T02 第二批独立复核｜前端修复与后端取证
+
+第二批双仓回执见下列快照（各时间 UTC+08:00，均为普通 push 后精确回读，不是发布）：
+
+| 2026-12-02 时间 | 仓库 / 分支 | 交付内容 | 本地提交＝当时远端 HEAD |
+|---|---|---|---|
+| 18:28:32 | 前端 `dev/t02-frontend-types` | DEV-TECH-004-02 的 11 个已验文件 | `ff3979a93cb959ac1e33298b91a5da298c3c6b7b` |
+| 18:30:29 | 后端 `dev/t02-technical-admission` | DEV-TECH-004-02 证据与字节对照，非后端业务修改 | `8d2335197516ddb5307a8d429aa9f4513f1568cf` |
+| 18:31:17 | 后端 `dev/t02-technical-admission` | DEV-TECH-001-02 阻断证据，非准入 | `783b1f655524df4328e7478499ed4c372f3fa945` |
+
+前端上述提交以原 `main` 基线为父，未合并到 `main`；QA 实跑输入与 Git 物料见 [git-binding.json](evidence/t02/DEV-TECH-004-02/git-binding.json)。本轮无发布、真实接入或运行恢复。
+
+### T02 首批独立复核｜后端逐项交付（历史快照）
 
 下表均为 `dev/t02-technical-admission` 普通 push 成功后，对同一精确远端 ref 的实际回读；时间为 2026-12-02，UTC+08:00。每行 SHA 为该次本地提交及当时远端 HEAD，不表示最终分支永远指向该行。
 

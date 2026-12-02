@@ -217,8 +217,8 @@
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
 | DEV-TECH-004-01 | 复现并归类类型债 | 按锁文件、Node/pnpm 版本运行原生 ts:check，留未过滤诊断，按码和目录归并 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `31f05d2fb491cb6fe397b8bee1bc15d5a764c842`（[复现 QA](evidence/t02/DEV-TECH-004-01/qa.md)）；前端输入 `ffe3dfc35e63a9396f77233b0751ff84b5f04810`，无修复提交 |
-| DEV-TECH-004-02 | 处理主类缺失符号 | 对 TS2304 逐簇定位引用/声明边界，小批复核前后计数，不假设单一根因 | DEV-TECH-004-01 | IN_PROGRESS | — |
-| DEV-TECH-004-03 | 处理剩余类型债与准入 | 复核其他诊断及回归，原生 ts:check 成功且 lint/build 不被替代 | DEV-TECH-004-02 | NOT_STARTED | — |
+| DEV-TECH-004-02 | 处理主类缺失符号 | 对 TS2304 逐簇定位引用/声明边界，小批复核前后计数，不假设单一根因 | DEV-TECH-004-01 | COMPLETED | 前端 `ff3979a93cb959ac1e33298b91a5da298c3c6b7b`；后端证据 `8d2335197516ddb5307a8d429aa9f4513f1568cf`（[独立 QA](evidence/t02/DEV-TECH-004-02/qa.md)） |
+| DEV-TECH-004-03 | 处理剩余类型债与准入 | 复核其他诊断及回归，原生 ts:check 成功且 lint/build 不被替代 | DEV-TECH-004-02 | IN_PROGRESS | — |
 
 ### TECH-001 · P0 · T02 · BASE
 
@@ -229,7 +229,7 @@
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
 | DEV-TECH-001-01 | 锁定生产候选依赖 | 用实际 POM/解析树比对 JDK、Boot 和两个定制 BOM，同一输入解析出相同坐标 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `c0680552027d61940ae0faa65ee0c7bf934c9288`（[坐标 QA](evidence/t02/DEV-TECH-001-01/qa.md)）；无前端变更 |
-| DEV-TECH-001-02 | 核验支持与退出路线 | 供应商、维护人、升级窗口及回退环境可查，缺支持承诺不记准入 | DEV-TECH-001-01 | IN_PROGRESS | — |
+| DEV-TECH-001-02 | 核验支持与退出路线 | 供应商、维护人、升级窗口及回退环境可查，缺支持承诺不记准入 | DEV-TECH-001-01 | BLOCKED | 后端阻断证据 `783b1f655524df4328e7478499ed4c372f3fa945`（[独立 QA](evidence/t02/DEV-TECH-001-02/qa.md)）；无实现提交 |
 
 ### TECH-006 · P0 · T02 · OPS
 
