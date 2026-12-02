@@ -1,0 +1,30 @@
+# Git 与交付记录
+
+## MGMT-BASELINE-01：文档交付，不是部署或发布
+
+| 项目 | 证据/范围 |
+|---|---|
+| 后端 | `DABIN-HUB/wangbin-enterprise-ai`，分支 `docs/t01-product-plan`；输入本地/远端分支开始时均为 `20d4e23af17f421b86d95c9639a45903802be632` |
+| 前端 | `DABIN-HUB/wangbin-enterprise-ai-web`，输入本地 `main` 为 `ffe3dfc35e63a9396f77233b0751ff84b5f04810`；只读，不作本轮推送 |
+| 允许变更 | 本轮仅 `docs/development/` 的 12 份 Markdown；无 SQL/Java/Vue/POM、测试、依赖或配置变更，不修改 main |
+| 本轮输入状态 | 后端和前端工作区/索引开始时均干净；未依赖会话开始时的旧快照 |
+| 输出回执 | 内容提交不能嵌入自身 SHA。提交后用下述路径日志取得内容提交，再以针对同一分支的远端查询取证；实际结果记录在本轮交付报告。未回读前不得标推送已核验。 |
+
+```text
+git log --diff-filter=A -1 --format=%H -- docs/development/MASTER-TASK-BACKLOG.md
+git rev-parse HEAD
+git ls-remote --heads origin refs/heads/docs/t01-product-plan
+```
+
+第一条定位本轮新增总账的提交，即使后来更新分支也仍可定位。第二、三条对比的是查询时的分支 tip，不能用未来 tip 倒推过去回执，也不能用本地 tracking ref 假装已读远端。
+
+## 每轮 Git 门禁
+
+1. 查看双仓真实根、branch、HEAD、索引和未跟踪文件；核准 origin 的 fetch/push 目标，不输出认证信息。遇到未知修改先保护，禁止 reset/clean 清场。
+2. 用 Task/需求、受权文件白名单和通过验证的精确内容定义提交；查新增业务 SQL 与测试目录、敏感材料、物理/暂存内容。只暂存允许文件，核对 staged 文件集和 `git diff --cached --check`。
+3. 独立 QA 结论与 Git 交付分离。允许明确标识的失败备份，不能称合格候选。commit 后核 parent、实际文件范围、blob；普通 push 到精确目标。禁止 force push、自动 rebase、自动 merge，不自行打 tag 或发布。
+4. 对相同远端执行 `git ls-remote --heads origin <精确引用>`，比较完整 SHA；超时先回读，非快进或不匹配停止，不通过强推解决。记下观察时间、仓库、分支、本地 SHA、远端 SHA、工作区及 QA 范围。
+
+## 后续轮次回执字段
+
+阶段/Task；前后端仓库及分支；输入与实现 SHA；差异白名单；QA 证据与缺陷；普通 push 退出结果；完整远端 SHA 和观察时间；双仓工作区；上线状态（独立审批）。工程管理文档 SHA 与业务 Task 的实现 SHA 分栏记录。
