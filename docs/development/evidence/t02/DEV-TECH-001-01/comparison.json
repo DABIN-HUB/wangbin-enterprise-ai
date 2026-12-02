@@ -1,0 +1,160 @@
+{
+  "git": "119a5006c9eb5eaaf9060562c7b09c0779e587e0",
+  "archiveSHA256": "18e72658d4be7146738daa9d0db541279ce3c49d7647977030e829d5852df871",
+  "seed": {
+    "files": 7952,
+    "sha256": "f04da7eb1e23d058fa4bb41b8ec40c9d8a2ae4def164a311b2798d75b3accdb5",
+    "algorithm": "SHA256 over UTF8 LF lines: lowercase SHA256, two spaces, relative POSIX path; lexicographic order"
+  },
+  "installedProjectBomSHA256": "6489fbb8bcb27351b8451393e741d8c8e6ee663827ae3d4acd69f506b16bf6ea",
+  "managedEntriesMatchedAgainstSource": 116,
+  "bomImports": [
+    {
+      "coordinate": "org.springframework.boot:spring-boot-dependencies:pom:4.1.2",
+      "scope": "import",
+      "property": "spring.boot.version",
+      "pomSHA256": "3ebfa36de39b9231236456542b09daa0d071b6f4780209323dbe6795a4522124"
+    },
+    {
+      "coordinate": "cn.iocoder.spring-ai:spring-ai-bom:pom:2.1.0-jdk25-preview-20261119",
+      "scope": "import",
+      "property": "spring-ai.version",
+      "pomSHA256": "a112cbbebada93f163660b58eea2d276e101d0e0cd4ba913186a2b2bf22e80d3"
+    },
+    {
+      "coordinate": "cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-bom:pom:1.1.2.2-jdk25-20261119",
+      "scope": "import",
+      "property": "spring-ai-alibaba.version",
+      "pomSHA256": "71bd3641d0718f0b2982cb7b200d8b7ca2814bfa2512c8e6bde770a7be78af2f"
+    }
+  ],
+  "modules": {
+    "server": {
+      "module": "yudao-server",
+      "source/target": "25/25",
+      "managedCount": 2375,
+      "effectiveManagedSHA256": "2631e68d3b18e70c1db7da1ac395eedd20c6065e835afe0709aeb92683ea49d7",
+      "treeSHA256": "bd365ef3066d5cb685a3d4dda8c2534c64d6b11e6b8a7af6bf9c7195c9e30fe6",
+      "nodesExcludingProject": 301,
+      "groupsByVersion": {
+        "org.springframework.boot": {
+          "2.7.14": 1,
+          "4.1.2": 41
+        },
+        "cn.iocoder.spring-ai": {},
+        "cn.iocoder.spring-ai-alibaba": {}
+      },
+      "originsAndSelectedJars": [
+        {
+          "managed": "org.springframework.boot:spring-boot:jar:4.1.2",
+          "versionOrigin": [
+            "org.springframework.boot:spring-boot-dependencies:4.1.2, line 1464"
+          ],
+          "selectedPaths": [
+            [
+              "cn.iocoder.boot:yudao-server:jar:2026.11-jdk25-SNAPSHOT",
+              "cn.iocoder.boot:yudao-module-system:jar:2026.11-jdk25-SNAPSHOT:compile",
+              "org.springframework.boot:spring-boot-starter-validation:jar:4.1.2:compile",
+              "org.springframework.boot:spring-boot-validation:jar:4.1.2:compile",
+              "org.springframework.boot:spring-boot:jar:4.1.2:compile"
+            ]
+          ],
+          "jarSHA256": "1fbf6443a301eb9a098bd024149c0edc6578b073f75da8c98bc1af84c43a8f59"
+        },
+        {
+          "managed": "cn.iocoder.spring-ai:spring-ai-starter-model-openai:jar:2.1.0-jdk25-preview-20261119",
+          "versionOrigin": [
+            "cn.iocoder.spring-ai:spring-ai-bom:2.1.0-jdk25-preview-20261119, line 831"
+          ],
+          "selectedPaths": []
+        },
+        {
+          "managed": "cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-starter-dashscope:jar:1.1.2.2-jdk25-20261119",
+          "versionOrigin": [
+            "cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-bom:1.1.2.2-jdk25-20261119, line 91"
+          ],
+          "selectedPaths": []
+        }
+      ],
+      "otherBootPaths": [
+        [
+          "cn.iocoder.boot:yudao-server:jar:2026.11-jdk25-SNAPSHOT",
+          "cn.iocoder.boot:yudao-module-system:jar:2026.11-jdk25-SNAPSHOT:compile",
+          "com.anji-plus:captcha-spring-boot-starter:jar:2.0.0:compile",
+          "org.springframework.boot:spring-boot-starter-aop:jar:2.7.14:compile"
+        ]
+      ]
+    },
+    "ai1": {
+      "module": "yudao-module-ai1-springai",
+      "source/target": "25/25",
+      "managedCount": 2375,
+      "effectiveManagedSHA256": "2631e68d3b18e70c1db7da1ac395eedd20c6065e835afe0709aeb92683ea49d7",
+      "treeSHA256": "dc994c9a05946a523bcec43391fbc43a477aaaf0d554c74a4d5067af4166aee1",
+      "nodesExcludingProject": 624,
+      "groupsByVersion": {
+        "org.springframework.boot": {
+          "2.7.14": 1,
+          "4.1.2": 47
+        },
+        "cn.iocoder.spring-ai": {
+          "2.1.0-jdk25-preview-20261119": 52
+        },
+        "cn.iocoder.spring-ai-alibaba": {
+          "1.1.2.2-jdk25-20261119": 3
+        }
+      },
+      "originsAndSelectedJars": [
+        {
+          "managed": "org.springframework.boot:spring-boot:jar:4.1.2",
+          "versionOrigin": [
+            "org.springframework.boot:spring-boot-dependencies:4.1.2, line 1464"
+          ],
+          "selectedPaths": [
+            [
+              "cn.iocoder.boot:yudao-module-ai1-springai:jar:2026.11-jdk25-SNAPSHOT",
+              "cn.iocoder.boot:yudao-spring-boot-starter-redis:jar:2026.11-jdk25-SNAPSHOT:compile",
+              "org.springframework.boot:spring-boot-jackson:jar:4.1.2:compile",
+              "org.springframework.boot:spring-boot:jar:4.1.2:compile"
+            ]
+          ],
+          "jarSHA256": "1fbf6443a301eb9a098bd024149c0edc6578b073f75da8c98bc1af84c43a8f59"
+        },
+        {
+          "managed": "cn.iocoder.spring-ai:spring-ai-starter-model-openai:jar:2.1.0-jdk25-preview-20261119",
+          "versionOrigin": [
+            "cn.iocoder.spring-ai:spring-ai-bom:2.1.0-jdk25-preview-20261119, line 831"
+          ],
+          "selectedPaths": [
+            [
+              "cn.iocoder.boot:yudao-module-ai1-springai:jar:2026.11-jdk25-SNAPSHOT",
+              "cn.iocoder.spring-ai:spring-ai-starter-model-openai:jar:2.1.0-jdk25-preview-20261119:compile"
+            ]
+          ],
+          "jarSHA256": "69dadc607c1a012e3da1fc87d507f7c67ff7cf4f591fb1f315020dbd4e64b4d8"
+        },
+        {
+          "managed": "cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-starter-dashscope:jar:1.1.2.2-jdk25-20261119",
+          "versionOrigin": [
+            "cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-bom:1.1.2.2-jdk25-20261119, line 91"
+          ],
+          "selectedPaths": [
+            [
+              "cn.iocoder.boot:yudao-module-ai1-springai:jar:2026.11-jdk25-SNAPSHOT",
+              "cn.iocoder.spring-ai-alibaba:spring-ai-alibaba-starter-dashscope:jar:1.1.2.2-jdk25-20261119:compile"
+            ]
+          ],
+          "jarSHA256": "816037d47a9814dfd3e58010213e0ff4b8205c60a967248791fd02795fe5b780"
+        }
+      ],
+      "otherBootPaths": [
+        [
+          "cn.iocoder.boot:yudao-module-ai1-springai:jar:2026.11-jdk25-SNAPSHOT",
+          "cn.iocoder.boot:yudao-module-system:jar:2026.11-jdk25-SNAPSHOT:compile",
+          "com.anji-plus:captcha-spring-boot-starter:jar:2.0.0:compile",
+          "org.springframework.boot:spring-boot-starter-aop:jar:2.7.14:compile"
+        ]
+      ]
+    }
+  }
+}
