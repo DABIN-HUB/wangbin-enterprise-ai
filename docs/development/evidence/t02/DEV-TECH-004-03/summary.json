@@ -1,0 +1,356 @@
+{
+  "task": "DEV-TECH-004-03",
+  "role": "Developer",
+  "verified_at": "2026-12-02T18:51:41+08:00",
+  "管理提交": "f18024ed38ccd101266f096497eca168675bef08",
+  "管理依据_blob": {
+    "docs/development/MASTER-TASK-BACKLOG.md": "458205c7fa2032be4ef84542973ea6077b20b005",
+    "docs/development/QA-DEFECT-REGISTER.md": "5c83e1b49aea10bb1a2450d569825dbee9a59c5b",
+    "docs/development/FRONTEND-DEVELOPMENT-STANDARDS.md": "68b2df1856868d0e38b70c8b99583c86ddcd8668",
+    "docs/development/BLOCKED-ITEMS.md": "ace22d627c8ca8deb2308430642c1b7dafc954f2",
+    "docs/product-plan/T01-ACCEPTANCE-PLAN.md": "47f0bfd4cdc224e5a5907eea3f90f43844456a64",
+    "docs/development/evidence/t02/DEV-TECH-006-01/qa.md": "cd1d246366c3beeb6c2e64d902079aa59ed46765"
+  },
+  "frontend": {
+    "commit": "ff3979a93cb959ac1e33298b91a5da298c3c6b7b",
+    "parent": "ffe3dfc35e63a9396f77233b0751ff84b5f04810",
+    "tree": "abc7d93e0b09a3dc75d1a299c84850dd934b01cd",
+    "archive_sha256": "0bf23e957347fa4f0227d981c4d943bb5bb49df1d086197a1ff4d7cc0f2f1cc6",
+    "archive_comment": "ff3979a93cb959ac1e33298b91a5da298c3c6b7b",
+    "lock_sha256": "0779d595fa2a7c62772b25c1bf9dff02a736a728d853aa6facca6046515f02a8",
+    "checks": {
+      "archive": {
+        "verified_files": 3560,
+        "expected_files": 3560,
+        "mismatch": [],
+        "extra": []
+      },
+      "pre_cold": {
+        "verified_files": 3560,
+        "expected_files": 3560,
+        "mismatch": [],
+        "extra": []
+      },
+      "after": {
+        "verified_files": 3560,
+        "expected_files": 3560,
+        "mismatch": [],
+        "extra": [
+          "src/types/auto-imports.d.ts"
+        ]
+      }
+    },
+    "old_11_overlay_used": false
+  },
+  "host": "Windows 10 AMD64",
+  "versions": {
+    "node": "v24.22.0",
+    "pnpm": "10.28.0",
+    "vue-tsc": "3.3.9",
+    "typescript": "6.0.3",
+    "vite": "8.2.1",
+    "vue": "3.5.41",
+    "unplugin-auto-import": "21.0.0",
+    "element-plus": "2.14.4",
+    "eslint": "10.3.0",
+    "stylelint": "17.14.1",
+    "prettier": "3.9.6"
+  },
+  "native_scripts": {
+    "ts:check": "node build/vite/generateAutoImports.mjs && node --max_old_space_size=8192 ./node_modules/vue-tsc/bin/vue-tsc.js --noEmit --incremental --tsBuildInfoFile node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo",
+    "lint:eslint:check": "eslint ./src --cache --cache-location node_modules/.cache/eslint/",
+    "lint:style:check": "stylelint \"./src/**/*.{vue,less,postcss,css,scss}\" --cache --cache-location node_modules/.cache/stylelint/",
+    "lint:format:check": "prettier --check --cache --cache-location node_modules/.cache/prettier/.prettier-cache \"src/**/*.{js,ts,json,tsx,css,less,scss,vue,html,md}\" \"*.config.{js,mjs,ts}\" \"build/**/*.{js,ts}\" \"types/**/*.ts\"",
+    "build:prod": "node --max_old_space_size=8192 ./node_modules/vite/bin/vite.js build --mode prod"
+  },
+  "stages": {
+    "install": {
+      "command": "pnpm install --offline --frozen-lockfile --ignore-scripts --store-dir <isolated-store>",
+      "exit": 0,
+      "start": "2026-12-02T18:39:41+08:00",
+      "end": "2026-12-02T18:40:54+08:00",
+      "seconds": 72.52,
+      "bytes": 5444,
+      "log": "logs/install.log",
+      "sha256": "b0fa7bac2baea5dda59a09e1f634044a12aade569646c8a386aab87cd3c70305"
+    },
+    "cold": {
+      "command": "pnpm run ts:check",
+      "exit": 0,
+      "start": "2026-12-02T18:40:55+08:00",
+      "end": "2026-12-02T18:42:37+08:00",
+      "seconds": 102.39,
+      "bytes": 316,
+      "log": "logs/cold.log",
+      "sha256": "44f31020c3aa974d7cd5141de1920df7f28dd1859dee78d5c093c37a8017d503"
+    },
+    "repeat": {
+      "command": "pnpm run ts:check",
+      "exit": 0,
+      "start": "2026-12-02T18:42:37+08:00",
+      "end": "2026-12-02T18:43:59+08:00",
+      "seconds": 82.02,
+      "bytes": 316,
+      "log": "logs/repeat.log",
+      "sha256": "44f31020c3aa974d7cd5141de1920df7f28dd1859dee78d5c093c37a8017d503"
+    },
+    "eslint": {
+      "command": "pnpm run lint:eslint:check",
+      "exit": 0,
+      "start": "2026-12-02T18:43:59+08:00",
+      "end": "2026-12-02T18:44:50+08:00",
+      "seconds": 51.02,
+      "bytes": 189,
+      "log": "logs/eslint.log",
+      "sha256": "61df83bffc7d0cacfc1118550cfe9dc06cc3aa35b53d309b53d3f2371e03cb95"
+    },
+    "style": {
+      "command": "pnpm run lint:style:check",
+      "exit": 0,
+      "start": "2026-12-02T18:44:50+08:00",
+      "end": "2026-12-02T18:46:56+08:00",
+      "seconds": 125.77,
+      "bytes": 229,
+      "log": "logs/style.log",
+      "sha256": "86c2a2d8adba191f738d965f0960051328c348a6bcb39e851661d152ee6ffaf7"
+    },
+    "format": {
+      "command": "pnpm run lint:format:check",
+      "exit": 0,
+      "start": "2026-12-02T18:46:56+08:00",
+      "end": "2026-12-02T18:48:42+08:00",
+      "seconds": 106.15,
+      "bytes": 390,
+      "log": "logs/format.log",
+      "sha256": "566e76038eb9277d7af0090b8ae00a6c6b4c0900346735814149acba21156632"
+    },
+    "build-prod": {
+      "command": "pnpm run build:prod",
+      "exit": 0,
+      "start": "2026-12-02T18:48:42+08:00",
+      "end": "2026-12-02T18:50:18+08:00",
+      "seconds": 95.64,
+      "bytes": 268372,
+      "log": "logs/build-prod.log",
+      "sha256": "852a2460c053ecc5e446ed384ac14ff2661918c0d3411f1bed1b9275fe10766b"
+    }
+  },
+  "generated_or_cache_sha256": {
+    "archive": {
+      "auto": null,
+      "components": null,
+      "incremental": null
+    },
+    "pre_cold": {
+      "auto": null,
+      "components": null,
+      "incremental": null
+    },
+    "cold": {
+      "auto": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "components": null,
+      "incremental": "4ddad330f2da1f68aa7d1f5c45616cb9146c361885f193ad96ef0ed58823253d"
+    },
+    "repeat": {
+      "auto": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "components": null,
+      "incremental": "4ddad330f2da1f68aa7d1f5c45616cb9146c361885f193ad96ef0ed58823253d"
+    },
+    "eslint": {
+      "auto": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "components": null,
+      "incremental": "4ddad330f2da1f68aa7d1f5c45616cb9146c361885f193ad96ef0ed58823253d"
+    },
+    "style": {
+      "auto": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "components": null,
+      "incremental": "4ddad330f2da1f68aa7d1f5c45616cb9146c361885f193ad96ef0ed58823253d"
+    },
+    "format": {
+      "auto": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "components": null,
+      "incremental": "4ddad330f2da1f68aa7d1f5c45616cb9146c361885f193ad96ef0ed58823253d"
+    },
+    "build-prod": {
+      "auto": "64a9b77601e09c6389c9b183b7f808cf74c84ec18c342f7e987ab722fc359e93",
+      "components": null,
+      "incremental": "4ddad330f2da1f68aa7d1f5c45616cb9146c361885f193ad96ef0ed58823253d"
+    }
+  },
+  "state_paths": {
+    "auto": "src/types/auto-imports.d.ts",
+    "components": "src/types/auto-components.d.ts",
+    "incremental": "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo"
+  },
+  "fresh_types": {
+    "cold": {
+      "diagnostic_headers": 0,
+      "error_codes": {},
+      "files_with_diagnostics": 0,
+      "unclassified_lines": 0,
+      "lines": 4
+    },
+    "repeat": {
+      "diagnostic_headers": 0,
+      "error_codes": {},
+      "files_with_diagnostics": 0,
+      "unclassified_lines": 0,
+      "lines": 4
+    }
+  },
+  "production": {
+    "index": "dist-prod/index.html",
+    "sha256": "b4964806191a524009c1ef3f2afa745c47666070c53e19b17656bea3ea6e43c4",
+    "warnings_lines": {
+      "future_native_loader": 5,
+      "NODE_ENV_env_file": 13,
+      "chunk_over_2000kB": 3018
+    }
+  },
+  "historical": {
+    "origin": "已绑定 -02 QA 旧日志；本轮未运行 A/B",
+    "commit": "8d2335197516ddb5307a8d429aa9f4513f1568cf",
+    "source_docs_sha256": {
+      "qa.md": "c217fcc7ca941d63a8cde95081158d79d2355ab52e51d6a33098b84d6f7c0763",
+      "qa-summary.json": "64ee44be72e5b2954c45e08c84e704af5e6eff7822b29a2ecfe9bf210eb4f40d",
+      "git-binding.json": "3ab37624081b31eb4953680e24d2015672c10215b16766a5a530a4f74389e72a"
+    },
+    "A_total": 16892,
+    "A_by_code": {
+      "TS2304": 16840,
+      "TS18048": 1,
+      "TS2339": 14,
+      "TS2345": 9,
+      "TS18046": 24,
+      "TS2554": 1,
+      "TS2322": 2,
+      "TS2538": 1
+    },
+    "A_raw_sha256": "a77dc583c8dda485169c034d4f190b7b214f206304fecf095903cdf9c06ec971",
+    "B_raw_sha256": "61ce61f5ce19b18cf931715216f0923cd4aad3b24fe0c9fb28bc68d143ee4449",
+    "B_by_code": {
+      "TS2304": 9
+    },
+    "other_A_records": 52,
+    "other_A_by_code": {
+      "TS18046": 24,
+      "TS18048": 1,
+      "TS2322": 2,
+      "TS2339": 14,
+      "TS2345": 9,
+      "TS2538": 1,
+      "TS2554": 1
+    },
+    "other_A_records_sha256": "0d5e0ff9cc8c3b6ea26a06b0fd9d5b30e702b088c93cfe8d566e90b8afbfeec0",
+    "encoding": "按 A 原序，将非 TS2304 [路径,行,列,码,消息,续行数组] 的数组用 UTF-8 紧凑 JSON（无尾换行）计算 SHA-256。",
+    "other_B_records": 0,
+    "precommit_candidate_cold_repeat": [
+      0,
+      0
+    ]
+  },
+  "consumers": {
+    "src/views/ai1/creation/drama/project/form/index.vue": {
+      "card": "1｜AI 短剧 · 从空白画布开始",
+      "sites": [
+        [
+          223,
+          "ElMessageBox.prompt"
+        ]
+      ],
+      "page_result": "NOT_TESTED"
+    },
+    "src/views/ai1/skill/file/SkillFileTree.vue": {
+      "card": "2a｜AI 技能文件页 · 文件树",
+      "sites": [
+        [
+          211,
+          "ElMessageBox.prompt"
+        ],
+        [
+          237,
+          "ElMessageBox.prompt"
+        ]
+      ],
+      "page_result": "NOT_TESTED"
+    },
+    "src/views/ai1/skill/file/index.vue": {
+      "card": "2b｜同一 AI 技能文件页 · 未保存离开",
+      "sites": [
+        [
+          85,
+          "ElMessageBox.confirm"
+        ]
+      ],
+      "page_result": "NOT_TESTED"
+    },
+    "src/views/bpm/oa/leave/index.vue": {
+      "card": "3｜BPM 请假查询 · 取消本人流程",
+      "sites": [
+        [
+          243,
+          "ElMessageBox.prompt"
+        ]
+      ],
+      "page_result": "NOT_TESTED"
+    },
+    "src/views/iot/alert/record/index.vue": {
+      "card": "4｜IoT 告警记录 · 处理",
+      "sites": [
+        [
+          280,
+          "ElMessageBox.prompt"
+        ]
+      ],
+      "page_result": "NOT_TESTED"
+    },
+    "src/views/mes/wm/warehouse/location/LocationForm.vue": {
+      "card": "5｜MES 仓库 → 库区设置 · 批量混放",
+      "sites": [
+        [
+          238,
+          "ElMessageBox.confirm"
+        ],
+        [
+          249,
+          "ElMessageBox.confirm"
+        ]
+      ],
+      "page_result": "NOT_TESTED"
+    },
+    "src/views/pms/kb/document/KnowledgeLibrarySidebar.vue": {
+      "card": "6｜PMS 知识库详情 · 侧栏选中同步",
+      "sites": [
+        [
+          163,
+          "ElTree:type"
+        ]
+      ],
+      "page_result": "NOT_TESTED"
+    }
+  },
+  "status": {
+    "cli": "PASS on exact commit",
+    "distinct_page_flows": 6,
+    "source_consumers": 7,
+    "page_runs": 0,
+    "page_regression": "NOT_TESTED",
+    "environment_gate": "DEV-TECH-006-01 BLOCKED",
+    "defect": "QA-001 OPEN",
+    "ledger": "DEV-TECH-004-03 IN_PROGRESS (unchanged)",
+    "independent_QA": "pending",
+    "release": "not approved"
+  },
+  "worktrees_final": {
+    "frontend": {
+      "head": "ff3979a93cb959ac1e33298b91a5da298c3c6b7b",
+      "branch": "dev/t02-frontend-types",
+      "porcelain": ""
+    },
+    "management": {
+      "head": "f18024ed38ccd101266f096497eca168675bef08",
+      "branch": "dev/t02-technical-admission",
+      "porcelain": ""
+    }
+  }
+}
