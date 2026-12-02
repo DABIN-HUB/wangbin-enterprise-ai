@@ -1,0 +1,6001 @@
+{
+  "task": "DEV-TECH-004-01",
+  "scope": "Fresh baseline; no repair or release acceptance. Unfiltered logs are local only.",
+  "source_commit": "ffe3dfc35e63a9396f77233b0751ff84b5f04810",
+  "archive_sha256": "85e260bbf7c58aa1ba6383ff81fbd03990a493fc26c61ff6aa886d46bfc555ea",
+  "archived_files_checked_unchanged": 3558,
+  "original_frontend_head_before_and_after": "ffe3dfc35e63a9396f77233b0751ff84b5f04810",
+  "original_frontend_worktree_clean_before_and_after": true,
+  "config_sha256": {
+    "pnpm-lock.yaml": "0779d595fa2a7c62772b25c1bf9dff02a736a728d853aa6facca6046515f02a8",
+    "package.json": "e3805f8fd4931aed073a5a125569ded963c4d4685d86aa6c3f3f5268c6100744",
+    "pnpm-workspace.yaml": "090062e9248ba82753903765f2154b652eabeb41a47bddaa6b7393ad2b924640",
+    "tsconfig.json": "142c3333a523872bffe0c88f341af0978610554e5424bde6733ffa886ff66ec9",
+    "build/vite/index.ts": "7938b8299911450edd750ea081cfb24703638fbbcb65e59c4654ebe7bbf53ebe"
+  },
+  "node": "v24.22.0",
+  "pnpm": "10.28.0",
+  "versions": {
+    "vue-tsc": "3.3.9",
+    "typescript": "6.0.3",
+    "vue": "3.5.41",
+    "vite": "8.2.1",
+    "unplugin-auto-import": "21.0.0",
+    "unplugin-vue-components": "32.0.0"
+  },
+  "native_script": "node --max_old_space_size=8192 ./node_modules/vue-tsc/bin/vue-tsc.js --noEmit --incremental --tsBuildInfoFile node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo",
+  "dependency_install": {
+    "args": [
+      "install",
+      "--offline",
+      "--frozen-lockfile",
+      "--ignore-scripts",
+      "--store-dir",
+      "<types>/pnpm-store"
+    ],
+    "started_utc": "2026-12-02T08:45:48+00:00",
+    "finished_utc": "2026-12-02T08:46:50+00:00",
+    "exit": 0,
+    "elapsed_seconds": 62.23,
+    "bytes": 6001,
+    "sha256": "270db980112be47c5a01b395a3544e7a67dd1f367352c73906fa3c26f7dd9dcf"
+  },
+  "ts_check": {
+    "args": [
+      "run",
+      "ts:check"
+    ],
+    "started_utc": "2026-12-02T08:46:50+00:00",
+    "finished_utc": "2026-12-02T08:49:43+00:00",
+    "exit": 2,
+    "elapsed_seconds": 172.42,
+    "bytes": 1706647,
+    "sha256": "66b5cb8733df160f10604d8fd1566d56e773dad1f3531af6559cd608b0e8d28a"
+  },
+  "declared_generated_files_and_cache_on_extract": {
+    "node_modules": false,
+    "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": false,
+    "src/types/auto-imports.d.ts": false,
+    "src/types/auto-components.d.ts": false
+  },
+  "just_before_check": {
+    "node_modules": true,
+    "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": false,
+    "src/types/auto-imports.d.ts": false,
+    "src/types/auto-components.d.ts": false
+  },
+  "after_check": {
+    "node_modules": true,
+    "node_modules/.cache/vue-tsc/tsconfig.tsbuildinfo": true,
+    "src/types/auto-imports.d.ts": false,
+    "src/types/auto-components.d.ts": false
+  },
+  "total_diagnostic_headers": 16892,
+  "diagnosed_files": 1951,
+  "unclassified_headers": 0,
+  "by_code": {
+    "TS2304": 16840,
+    "TS18046": 24,
+    "TS2339": 14,
+    "TS2345": 9,
+    "TS2322": 2,
+    "TS18048": 1,
+    "TS2538": 1,
+    "TS2554": 1
+  },
+  "by_module": {
+    "src/views/mes": {
+      "total": 2865,
+      "by_code": {
+        "TS2304": 2861,
+        "TS18046": 4
+      },
+      "files": 279
+    },
+    "src/views/ai1": {
+      "total": 1567,
+      "by_code": {
+        "TS2304": 1559,
+        "TS2339": 4,
+        "TS2322": 2,
+        "TS18046": 1,
+        "TS2554": 1
+      },
+      "files": 164
+    },
+    "src/views/hrm": {
+      "total": 1400,
+      "by_code": {
+        "TS2304": 1396,
+        "TS2339": 4
+      },
+      "files": 183
+    },
+    "src/views/oa": {
+      "total": 1142,
+      "by_code": {
+        "TS2304": 1142
+      },
+      "files": 153
+    },
+    "src/views/mall": {
+      "total": 1068,
+      "by_code": {
+        "TS2304": 1068
+      },
+      "files": 122
+    },
+    "src/components": {
+      "total": 985,
+      "by_code": {
+        "TS2304": 982,
+        "TS18048": 1,
+        "TS2339": 1,
+        "TS2345": 1
+      },
+      "files": 127
+    },
+    "src/views/report": {
+      "total": 912,
+      "by_code": {
+        "TS2304": 911,
+        "TS2345": 1
+      },
+      "files": 118
+    },
+    "src/views/crm": {
+      "total": 875,
+      "by_code": {
+        "TS2304": 875
+      },
+      "files": 108
+    },
+    "src/views/fms": {
+      "total": 755,
+      "by_code": {
+        "TS2304": 749,
+        "TS2339": 4,
+        "TS2345": 2
+      },
+      "files": 76
+    },
+    "src/views/erp": {
+      "total": 724,
+      "by_code": {
+        "TS2304": 724
+      },
+      "files": 62
+    },
+    "src/views/pms": {
+      "total": 704,
+      "by_code": {
+        "TS2304": 703,
+        "TS2339": 1
+      },
+      "files": 77
+    },
+    "src/views/iot": {
+      "total": 676,
+      "by_code": {
+        "TS2304": 668,
+        "TS18046": 8
+      },
+      "files": 93
+    },
+    "src/views/system": {
+      "total": 575,
+      "by_code": {
+        "TS2304": 575
+      },
+      "files": 69
+    },
+    "src/views/bpm": {
+      "total": 472,
+      "by_code": {
+        "TS2304": 471,
+        "TS2538": 1
+      },
+      "files": 43
+    },
+    "src/views/infra": {
+      "total": 461,
+      "by_code": {
+        "TS2304": 461
+      },
+      "files": 52
+    },
+    "src/views/wms": {
+      "total": 370,
+      "by_code": {
+        "TS2304": 354,
+        "TS18046": 11,
+        "TS2345": 5
+      },
+      "files": 39
+    },
+    "src/layout": {
+      "total": 285,
+      "by_code": {
+        "TS2304": 285
+      },
+      "files": 23
+    },
+    "src/views/im": {
+      "total": 250,
+      "by_code": {
+        "TS2304": 250
+      },
+      "files": 36
+    },
+    "src/views/member": {
+      "total": 238,
+      "by_code": {
+        "TS2304": 238
+      },
+      "files": 32
+    },
+    "src/views/mp": {
+      "total": 226,
+      "by_code": {
+        "TS2304": 226
+      },
+      "files": 40
+    },
+    "src/views/pay": {
+      "total": 177,
+      "by_code": {
+        "TS2304": 177
+      },
+      "files": 23
+    },
+    "src/views/Login": {
+      "total": 102,
+      "by_code": {
+        "TS2304": 102
+      },
+      "files": 10
+    },
+    "src/views/Profile": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      },
+      "files": 6
+    },
+    "src/views/Home": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      },
+      "files": 3
+    },
+    "src/config": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      },
+      "files": 1
+    },
+    "src/utils": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      },
+      "files": 3
+    },
+    "src/views/Error": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      },
+      "files": 3
+    },
+    "src (root)": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      },
+      "files": 1
+    },
+    "src/directives": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      },
+      "files": 2
+    },
+    "src/views/IFrame": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      },
+      "files": 1
+    },
+    "src/views/Redirect": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      },
+      "files": 1
+    },
+    "src/hooks": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      },
+      "files": 1
+    }
+  },
+  "by_exact_parent_directory": {
+    "src/views/report/ajreport/dashboard/components/widgets/texts": {
+      "total": 249,
+      "by_code": {
+        "TS2304": 248,
+        "TS2345": 1
+      }
+    },
+    "src/views/iot/device/device/detail": {
+      "total": 171,
+      "by_code": {
+        "TS2304": 171
+      }
+    },
+    "src/views/ai1/creation/drama/project/form": {
+      "total": 153,
+      "by_code": {
+        "TS2304": 152,
+        "TS18046": 1
+      }
+    },
+    "src/views/hrm/employee/detail": {
+      "total": 144,
+      "by_code": {
+        "TS2304": 144
+      }
+    },
+    "src/views/pms/kb/document": {
+      "total": 130,
+      "by_code": {
+        "TS2304": 130
+      }
+    },
+    "src/views/ai1/creation/drama/project/form/storyboard": {
+      "total": 103,
+      "by_code": {
+        "TS2304": 103
+      }
+    },
+    "src/layout/components/TabMenu/src": {
+      "total": 101,
+      "by_code": {
+        "TS2304": 101
+      }
+    },
+    "src/views/bpm/processInstance/detail": {
+      "total": 101,
+      "by_code": {
+        "TS2304": 101
+      }
+    },
+    "src/views/hrm/recruit/candidate": {
+      "total": 98,
+      "by_code": {
+        "TS2304": 98
+      }
+    },
+    "src/views/mall/product/spu/form": {
+      "total": 96,
+      "by_code": {
+        "TS2304": 96
+      }
+    },
+    "src/components/SimpleProcessDesignerV2/src": {
+      "total": 93,
+      "by_code": {
+        "TS2304": 93
+      }
+    },
+    "src/views/hrm/employee": {
+      "total": 91,
+      "by_code": {
+        "TS2304": 90,
+        "TS2339": 1
+      }
+    },
+    "src/layout/components/Menu/src": {
+      "total": 90,
+      "by_code": {
+        "TS2304": 90
+      }
+    },
+    "src/views/report/ajreport/dashboard/designer/components/setting": {
+      "total": 89,
+      "by_code": {
+        "TS2304": 89
+      }
+    },
+    "src/views/Login/components": {
+      "total": 86,
+      "by_code": {
+        "TS2304": 86
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/task/task-components": {
+      "total": 81,
+      "by_code": {
+        "TS2304": 81
+      }
+    },
+    "src/views/fms/closing": {
+      "total": 79,
+      "by_code": {
+        "TS2304": 79
+      }
+    },
+    "src/views/report/ajreport/dashboard/designer/components": {
+      "total": 78,
+      "by_code": {
+        "TS2304": 78
+      }
+    },
+    "src/components/SimpleProcessDesignerV2/src/nodes-config": {
+      "total": 77,
+      "by_code": {
+        "TS2304": 77
+      }
+    },
+    "src/views/mes/md/item": {
+      "total": 77,
+      "by_code": {
+        "TS2304": 77
+      }
+    },
+    "src/views/ai1/creation/drama/project/director": {
+      "total": 75,
+      "by_code": {
+        "TS2304": 73,
+        "TS2339": 2
+      }
+    },
+    "src/views/member/user/detail": {
+      "total": 73,
+      "by_code": {
+        "TS2304": 73
+      }
+    },
+    "src/views/oa/home/components": {
+      "total": 69,
+      "by_code": {
+        "TS2304": 69
+      }
+    },
+    "src/views/iot/rule/scene/form/configs": {
+      "total": 68,
+      "by_code": {
+        "TS2304": 65,
+        "TS18046": 3
+      }
+    },
+    "src/views/pms/pm/project/detail": {
+      "total": 68,
+      "by_code": {
+        "TS2304": 67,
+        "TS2339": 1
+      }
+    },
+    "src/views/mes/md/workstation": {
+      "total": 65,
+      "by_code": {
+        "TS2304": 65
+      }
+    },
+    "src/views/mes/pro/route": {
+      "total": 65,
+      "by_code": {
+        "TS2304": 65
+      }
+    },
+    "src/views/ai1/model": {
+      "total": 62,
+      "by_code": {
+        "TS2304": 62
+      }
+    },
+    "src/views/mes/wm/productsales": {
+      "total": 61,
+      "by_code": {
+        "TS2304": 61
+      }
+    },
+    "src/views/mes/wm/returnissue": {
+      "total": 60,
+      "by_code": {
+        "TS2304": 60
+      }
+    },
+    "src/views/mes/wm/transfer": {
+      "total": 60,
+      "by_code": {
+        "TS2304": 60
+      }
+    },
+    "src/views/ai1/creation/image/my/components": {
+      "total": 59,
+      "by_code": {
+        "TS2304": 59
+      }
+    },
+    "src/views/mes/wm/outsourcereceipt": {
+      "total": 59,
+      "by_code": {
+        "TS2304": 59
+      }
+    },
+    "src/views/mes/wm/productissue": {
+      "total": 59,
+      "by_code": {
+        "TS2304": 59
+      }
+    },
+    "src/views/mes/wm/productreceipt": {
+      "total": 59,
+      "by_code": {
+        "TS2304": 59
+      }
+    },
+    "src/views/mes/wm/itemreceipt": {
+      "total": 58,
+      "by_code": {
+        "TS2304": 58
+      }
+    },
+    "src/views/mes/wm/outsourceissue": {
+      "total": 58,
+      "by_code": {
+        "TS2304": 58
+      }
+    },
+    "src/views/mes/wm/returnvendor": {
+      "total": 58,
+      "by_code": {
+        "TS2304": 58
+      }
+    },
+    "src/views/wms/order/check": {
+      "total": 58,
+      "by_code": {
+        "TS2304": 50,
+        "TS18046": 5,
+        "TS2345": 3
+      }
+    },
+    "src/views/fms/voucher/create": {
+      "total": 57,
+      "by_code": {
+        "TS2304": 53,
+        "TS2339": 4
+      }
+    },
+    "src/views/mes/wm/returnsales": {
+      "total": 57,
+      "by_code": {
+        "TS2304": 57
+      }
+    },
+    "src/views/crm/backlog/components": {
+      "total": 56,
+      "by_code": {
+        "TS2304": 56
+      }
+    },
+    "src/views/oa/file": {
+      "total": 54,
+      "by_code": {
+        "TS2304": 54
+      }
+    },
+    "src/views/mes/wm/stocktaking/task": {
+      "total": 53,
+      "by_code": {
+        "TS2304": 53
+      }
+    },
+    "src/views/pms/kb/library": {
+      "total": 53,
+      "by_code": {
+        "TS2304": 53
+      }
+    },
+    "src/views/report/ajreport/dataset": {
+      "total": 53,
+      "by_code": {
+        "TS2304": 53
+      }
+    },
+    "src/views/hrm/salary/employee-info": {
+      "total": 51,
+      "by_code": {
+        "TS2304": 48,
+        "TS2339": 3
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/listeners": {
+      "total": 50,
+      "by_code": {
+        "TS2304": 50
+      }
+    },
+    "src/views/fms/voucher/list": {
+      "total": 50,
+      "by_code": {
+        "TS2304": 50
+      }
+    },
+    "src/views/hrm/attendance/config/group": {
+      "total": 50,
+      "by_code": {
+        "TS2304": 50
+      }
+    },
+    "src/views/bpm/model/form": {
+      "total": 49,
+      "by_code": {
+        "TS2304": 49
+      }
+    },
+    "src/views/hrm/insurance/month-record/detail": {
+      "total": 49,
+      "by_code": {
+        "TS2304": 49
+      }
+    },
+    "src/views/mes/dv/machinery": {
+      "total": 48,
+      "by_code": {
+        "TS2304": 48
+      }
+    },
+    "src/views/mes/pro/workorder": {
+      "total": 48,
+      "by_code": {
+        "TS2304": 48
+      }
+    },
+    "src/components/SimpleProcessDesignerV2/src/nodes": {
+      "total": 47,
+      "by_code": {
+        "TS2304": 47
+      }
+    },
+    "src/views/ai1/session/my": {
+      "total": 47,
+      "by_code": {
+        "TS2304": 47
+      }
+    },
+    "src/views/fms/config/subject": {
+      "total": 47,
+      "by_code": {
+        "TS2304": 47
+      }
+    },
+    "src/views/mes/wm/packages": {
+      "total": 47,
+      "by_code": {
+        "TS2304": 47
+      }
+    },
+    "src/views/pms/pm/project/config": {
+      "total": 47,
+      "by_code": {
+        "TS2304": 47
+      }
+    },
+    "src/views/ai1/skill/file": {
+      "total": 46,
+      "by_code": {
+        "TS2304": 46
+      }
+    },
+    "src/views/mes/cal/plan": {
+      "total": 46,
+      "by_code": {
+        "TS2304": 46
+      }
+    },
+    "src/views/mes/dv/checkplan": {
+      "total": 45,
+      "by_code": {
+        "TS2304": 45
+      }
+    },
+    "src/views/mes/qc/template": {
+      "total": 45,
+      "by_code": {
+        "TS2304": 45
+      }
+    },
+    "src/views/ai1/creation/drama/project/canvas": {
+      "total": 44,
+      "by_code": {
+        "TS2304": 42,
+        "TS2339": 2
+      }
+    },
+    "src/views/infra/codegen": {
+      "total": 44,
+      "by_code": {
+        "TS2304": 44
+      }
+    },
+    "src/views/system/role": {
+      "total": 44,
+      "by_code": {
+        "TS2304": 44
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/custom-config/components": {
+      "total": 43,
+      "by_code": {
+        "TS2304": 43
+      }
+    },
+    "src/views/hrm/salary/month-record": {
+      "total": 43,
+      "by_code": {
+        "TS2304": 43
+      }
+    },
+    "src/views/mes/wm/salesnotice/components": {
+      "total": 43,
+      "by_code": {
+        "TS2304": 43
+      }
+    },
+    "src/views/ai1/creation/music/my/components": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/bpm/model": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/fms/config/initial-balance": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/hrm/attendance/clock": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/mall/trade/order/form": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/member/user/components": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/mes/dv/repair": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/mes/md/client": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/mes/md/vendor": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 42
+      }
+    },
+    "src/views/wms/order/movement": {
+      "total": 42,
+      "by_code": {
+        "TS2304": 40,
+        "TS18046": 2
+      }
+    },
+    "src/views/im/manager/face/pack": {
+      "total": 41,
+      "by_code": {
+        "TS2304": 41
+      }
+    },
+    "src/views/iot/thingmodel": {
+      "total": 41,
+      "by_code": {
+        "TS2304": 41
+      }
+    },
+    "src/views/pms/pm/workitem/list": {
+      "total": 41,
+      "by_code": {
+        "TS2304": 41
+      }
+    },
+    "src/views/report/ajreport/dashboard/designer": {
+      "total": 41,
+      "by_code": {
+        "TS2304": 41
+      }
+    },
+    "src/views/wms/order/receipt": {
+      "total": 41,
+      "by_code": {
+        "TS2304": 39,
+        "TS18046": 2
+      }
+    },
+    "src/views/wms/order/shipment": {
+      "total": 41,
+      "by_code": {
+        "TS2304": 39,
+        "TS18046": 2
+      }
+    },
+    "src/views/mes/wm/arrivalnotice/components": {
+      "total": 40,
+      "by_code": {
+        "TS2304": 40
+      }
+    },
+    "src/views/pms/pm/workitem/detail": {
+      "total": 40,
+      "by_code": {
+        "TS2304": 40
+      }
+    },
+    "src/views/mall/trade/brokerage/user": {
+      "total": 39,
+      "by_code": {
+        "TS2304": 39
+      }
+    },
+    "src/views/mes/wm/stocktaking/plan": {
+      "total": 39,
+      "by_code": {
+        "TS2304": 39
+      }
+    },
+    "src/views/system/user": {
+      "total": 39,
+      "by_code": {
+        "TS2304": 39
+      }
+    },
+    "src/views/mes/wm/miscissue": {
+      "total": 38,
+      "by_code": {
+        "TS2304": 38
+      }
+    },
+    "src/views/mes/wm/salesnotice": {
+      "total": 38,
+      "by_code": {
+        "TS2304": 38
+      }
+    },
+    "src/views/oa/discussion/detail": {
+      "total": 38,
+      "by_code": {
+        "TS2304": 38
+      }
+    },
+    "src/views/iot/device/device": {
+      "total": 37,
+      "by_code": {
+        "TS2304": 37
+      }
+    },
+    "src/views/mes/md/item/components": {
+      "total": 37,
+      "by_code": {
+        "TS2304": 37
+      }
+    },
+    "src/views/mes/pro/card": {
+      "total": 37,
+      "by_code": {
+        "TS2304": 37
+      }
+    },
+    "src/views/mes/wm/arrivalnotice": {
+      "total": 37,
+      "by_code": {
+        "TS2304": 37
+      }
+    },
+    "src/views/crm/permission/components": {
+      "total": 36,
+      "by_code": {
+        "TS2304": 36
+      }
+    },
+    "src/views/infra/demo/demo03/erp/components": {
+      "total": 36,
+      "by_code": {
+        "TS2304": 36
+      }
+    },
+    "src/views/mes/dv/maintenrecord": {
+      "total": 36,
+      "by_code": {
+        "TS2304": 36
+      }
+    },
+    "src/views/mes/wm/miscreceipt": {
+      "total": 36,
+      "by_code": {
+        "TS2304": 36
+      }
+    },
+    "src/views/oa/contact": {
+      "total": 36,
+      "by_code": {
+        "TS2304": 36
+      }
+    },
+    "src/components/Echart/src": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 35
+      }
+    },
+    "src/views/ai1/session/components": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 35
+      }
+    },
+    "src/views/bpm/oa/leave": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 34,
+        "TS2538": 1
+      }
+    },
+    "src/views/crm/business": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 35
+      }
+    },
+    "src/views/mall/promotion/seckill/activity": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 35
+      }
+    },
+    "src/views/mes/dv/checkrecord": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 35
+      }
+    },
+    "src/views/mes/md/autocode": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 35
+      }
+    },
+    "src/views/mes/pro/feedback": {
+      "total": 35,
+      "by_code": {
+        "TS2304": 35
+      }
+    },
+    "src/components/Icon/src": {
+      "total": 34,
+      "by_code": {
+        "TS2304": 33,
+        "TS18048": 1
+      }
+    },
+    "src/views/crm/customer": {
+      "total": 34,
+      "by_code": {
+        "TS2304": 34
+      }
+    },
+    "src/views/fms/config/account-set": {
+      "total": 34,
+      "by_code": {
+        "TS2304": 34
+      }
+    },
+    "src/views/hrm/performance/plan/form": {
+      "total": 34,
+      "by_code": {
+        "TS2304": 34
+      }
+    },
+    "src/views/infra/codegen/components": {
+      "total": 34,
+      "by_code": {
+        "TS2304": 34
+      }
+    },
+    "src/views/mall/promotion/diy/template": {
+      "total": 34,
+      "by_code": {
+        "TS2304": 34
+      }
+    },
+    "src/views/mes/pro/task": {
+      "total": 34,
+      "by_code": {
+        "TS2304": 34
+      }
+    },
+    "src/views/crm/contract": {
+      "total": 33,
+      "by_code": {
+        "TS2304": 33
+      }
+    },
+    "src/views/erp/purchase/in": {
+      "total": 33,
+      "by_code": {
+        "TS2304": 33
+      }
+    },
+    "src/views/erp/purchase/return": {
+      "total": 33,
+      "by_code": {
+        "TS2304": 33
+      }
+    },
+    "src/views/erp/sale/out": {
+      "total": 33,
+      "by_code": {
+        "TS2304": 33
+      }
+    },
+    "src/views/erp/sale/return": {
+      "total": 33,
+      "by_code": {
+        "TS2304": 33
+      }
+    },
+    "src/views/fms/config/auxiliary": {
+      "total": 33,
+      "by_code": {
+        "TS2304": 33
+      }
+    },
+    "src/views/mall/promotion/kefu/components": {
+      "total": 33,
+      "by_code": {
+        "TS2304": 33
+      }
+    },
+    "src/views/crm/statistics/customer/components": {
+      "total": 32,
+      "by_code": {
+        "TS2304": 32
+      }
+    },
+    "src/views/crm/statistics/rank/components": {
+      "total": 32,
+      "by_code": {
+        "TS2304": 32
+      }
+    },
+    "src/views/mes/pro/process": {
+      "total": 32,
+      "by_code": {
+        "TS2304": 32
+      }
+    },
+    "src/views/ai1/creation/speech/my/components": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 30,
+        "TS2554": 1
+      }
+    },
+    "src/views/ai1/knowledge/my/document": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/bpm/processInstance/create": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/erp/purchase/order": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/erp/sale/order": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/hrm/portal/employee": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/hrm/salary/slip/send-record": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/mall/promotion/bargain/activity": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/mall/promotion/combination/activity": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/mes/cal/team": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/mes/qc/oqc": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/oa/mail/inbox": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/form": {
+      "total": 31,
+      "by_code": {
+        "TS2304": 31
+      }
+    },
+    "src/views/erp/finance/payment": {
+      "total": 30,
+      "by_code": {
+        "TS2304": 30
+      }
+    },
+    "src/views/erp/finance/receipt": {
+      "total": 30,
+      "by_code": {
+        "TS2304": 30
+      }
+    },
+    "src/views/iot/product/product/detail": {
+      "total": 30,
+      "by_code": {
+        "TS2304": 30
+      }
+    },
+    "src/views/mall/product/spu/components": {
+      "total": 30,
+      "by_code": {
+        "TS2304": 30
+      }
+    },
+    "src/views/mall/trade/delivery/pickUpStore": {
+      "total": 30,
+      "by_code": {
+        "TS2304": 30
+      }
+    },
+    "src/views/mes/qc/iqc": {
+      "total": 30,
+      "by_code": {
+        "TS2304": 30
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/designer": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/crm/business/components": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/erp/stock/in": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/erp/stock/out": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/im/manager/statistics/components": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/mes/qc/ipqc": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/mes/qc/rqc": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/pms/kb/label": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/system/sms/template": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/views/system/user/components": {
+      "total": 29,
+      "by_code": {
+        "TS2304": 29
+      }
+    },
+    "src/layout/components/Setting/src/components": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/erp/purchase/order/components": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/erp/sale/order/components": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/hrm/home/components": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/iot/home/components": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/mall/product/comment": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/mall/promotion/discountActivity": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/mall/promotion/diy/page": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/pay/app/components/channel": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/report/ajreport/dataset/components": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/report/ajreport/report": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/system/mail/template": {
+      "total": 28,
+      "by_code": {
+        "TS2304": 28
+      }
+    },
+    "src/views/erp/stock/check": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/erp/stock/move": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/fms/config/voucher-template/components": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/infra/job": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/mall/promotion/point/activity": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/mes/md/workstation/components": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/mes/pro/task/components": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/mes/wm/barcode": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/mes/wm/warehouse/location": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/oa/note/components": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/pms/pm/project/template": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/report/ajreport/datasource": {
+      "total": 27,
+      "by_code": {
+        "TS2304": 27
+      }
+    },
+    "src/views/ai1/knowledge/my/retrieval": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 24,
+        "TS2322": 2
+      }
+    },
+    "src/views/crm/contact": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/crm/receivable": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/crm/receivable/plan": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/hrm/recruit/channel": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/infra/sse": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/mes/wm/batch/components": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/mes/wm/warehouse/area": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/mp/components/wx-reply/components": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/oa/supply/item": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/system/notify/template": {
+      "total": 26,
+      "by_code": {
+        "TS2304": 26
+      }
+    },
+    "src/views/ai1/workflow/form": {
+      "total": 25,
+      "by_code": {
+        "TS2304": 25
+      }
+    },
+    "src/views/hrm/performance/config/assessment-template": {
+      "total": 25,
+      "by_code": {
+        "TS2304": 25
+      }
+    },
+    "src/views/hrm/recruit/post": {
+      "total": 25,
+      "by_code": {
+        "TS2304": 25
+      }
+    },
+    "src/views/oa/note": {
+      "total": 25,
+      "by_code": {
+        "TS2304": 25
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/map": {
+      "total": 25,
+      "by_code": {
+        "TS2304": 25
+      }
+    },
+    "src/views/system/notice": {
+      "total": 25,
+      "by_code": {
+        "TS2304": 25
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/multi-instance": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/Profile/components": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/ai1/mcp": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/crm/performance/config": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/crm/product": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/fms/components/account-set": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/fms/config/auxiliary/item": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/fms/report/components": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/hrm/performance/plan/detail": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/iot/product/product": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/mall/promotion/article": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/member/user": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/mes/wm/materialstock/components": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/mes/wm/warehouse": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/styleWidget": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/system/dept": {
+      "total": 24,
+      "by_code": {
+        "TS2304": 24
+      }
+    },
+    "src/views/ai1/creation/asr/my": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/ai1/creation/mindmap/my/components": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/ai1/knowledge/my/chunk": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/crm/clue": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/erp/product/category": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/erp/product/product": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/infra/demo/demo03/inner": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/infra/demo/demo03/normal": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/mall/promotion/components": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/oa/meetingroom/booking": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/oa/officialdoc/send": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/oa/reimbursement": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/oa/travel/reimbursement": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/oa/vehicle/apply": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/oa/workreport": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/report/ajreport/excel/designer": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/system/dict/data": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/views/system/tenantPackage": {
+      "total": 23,
+      "by_code": {
+        "TS2304": 23
+      }
+    },
+    "src/components/Dialog/src": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/ai1/creation/ocr/my": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/crm/statistics/performance/components": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/hrm/portal/performance/assessment/process": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/infra/demo/demo02": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/iot/rule/data/rule": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/iot/rule/data/sink/config": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/iot/rule/scene/form/inputs": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/mes/dv/checkplan/components": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/mes/dv/machinery/components": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/mes/tm/tool": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/mes/wm/warehouse/components": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/oa/leave": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/oa/officialdoc/receive": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/oa/overtime": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/oa/regular": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/oa/seal": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/oa/supply/issue": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/oa/vehicle/return": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/pms/kb/library-template": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/report/ajreport/share": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/system/tenant": {
+      "total": 22,
+      "by_code": {
+        "TS2304": 22
+      }
+    },
+    "src/views/ai1/creation/ppt/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/crm/contact/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/fms/config/voucher-template": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/hrm/portal/performance/assessment": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/im/manager/group": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/im/manager/group/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/infra/demo/demo03/erp": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/infra/file": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/iot/alert/config": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/iot/ota/firmware": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mall/trade/delivery/expressTemplate": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/cal/team/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/dv/machinery/type": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/dv/subject/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/md/client/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/md/item/type": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/md/vendor/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/md/workstation/workshop": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/pro/card/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/pro/workorder/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/qc/indicator/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/tm/tool/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/tm/tool/type": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/wm/packages/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/wm/sn": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/mes/wm/stocktaking/plan/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/oa/contact/components": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/oa/resign": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/oa/seal/apply": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/oa/supply/apply": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/oa/travel/apply": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/pms/pm/workitem/status": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/bar": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/system/menu": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/views/wms/md/item/category": {
+      "total": 21,
+      "by_code": {
+        "TS2304": 21
+      }
+    },
+    "src/components/Cropper/src": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/components/DiyEditor": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/layout/components/UserInfo/src/components": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/ai1/memory/manager": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/bpm/group": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/crm/business/status": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/crm/statistics/portrait/components": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/erp/product/unit": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/erp/purchase/supplier": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/erp/sale/customer": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/erp/stock/warehouse": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/hrm/employee/components": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/hrm/performance/config/result-template": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/hrm/portal/performance/assessment/review": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/hrm/salary/config/option": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/infra/config": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/infra/demo/demo01": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/infra/webSocket": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/mall/product/property/value": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/mall/promotion/rewardActivity": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/mes/md/unitmeasure": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/mes/pro/andon/record": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/mes/qc/indicator": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/oa/mail/account": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/pms/pm/iteration/components": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/pms/pm/iteration/detail": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/pms/pm/project/list/components/group": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/system/dict": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/system/post": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/views/wms/md/item": {
+      "total": 20,
+      "by_code": {
+        "TS2304": 20
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/signal-message": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/bpm/processListener": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/crm/customer/detail": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/crm/customer/limitConfig": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/crm/followup": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/crm/statistics/funnel/components": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/erp/finance/account": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/fms/config/currency": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/hrm/dept/detail": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/hrm/insurance/scheme": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/hrm/salary/slip/send-record/detail": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/im/manager/sensitiveword": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/infra/fileConfig": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mall/product/category": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mall/product/property": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mall/promotion/coupon/template": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mall/promotion/kefu/components/member": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mall/promotion/seckill/config": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mall/trade/delivery/express": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mes/dv/subject": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/mes/qc/defect": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/oa/announcement/list": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/oa/discussion/manage": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/oa/meetingroom/room": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/system/mail/account": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/system/oauth2/client": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/system/sms/channel": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/wms/md/item/brand": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/wms/md/item/sku/components": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/wms/md/merchant": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/wms/md/warehouse": {
+      "total": 19,
+      "by_code": {
+        "TS2304": 19
+      }
+    },
+    "src/views/Home": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/ai1/agent": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/ai1/creation/music/manager": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/ai1/creation/music/my": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/ai1/knowledge/my/document/form": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/ai1/usage/components": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/bpm/category": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/bpm/processExpression": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/crm/product/category": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/erp/purchase/in/components": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/erp/purchase/return/components": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/erp/sale/out/components": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/erp/sale/return/components": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/fms/config/digest": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/fms/ledger/auxiliary-detail": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/hrm/attendance/config/holiday": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/hrm/performance/plan": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/hrm/portal/attendance/report": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/im/manager/channel/list": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/im/manager/channel/material": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/iot/device/group": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/iot/product/category": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/iot/rule/data/sink": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/mall/product/brand": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/mall/promotion/article/category": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/mall/promotion/banner": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/member/group": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/member/tag": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/mes/wm/barcode/config": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/mp/account": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/oa/meetingroom/room/components": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/oa/officialdoc/template": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/oa/plan/list": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/oa/task/list": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/oa/vehicle": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/pay/wallet/rechargePackage": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/pms/pm/project/list": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/report/ajreport/dashboard/viewer": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/views/system/social/client": {
+      "total": 18,
+      "by_code": {
+        "TS2304": 18
+      }
+    },
+    "src/components/Crontab/src": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/components/FilePreview/src": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/ai1/creation/drama/manager": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/crm/customer/pool": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/fms/config/finance-indicator": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/fms/config/voucher-word": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/fms/report/cash-flow-statement": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 15,
+        "TS2345": 2
+      }
+    },
+    "src/views/hrm/salary/config/change-template": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/hrm/salary/config/group": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/hrm/salary/slip/template": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/mall/promotion/combination/components": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/mall/promotion/coupon/components": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/mall/promotion/seckill/components": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/member/level": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/mes/cal/calendar": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/mes/qc/indicatorresult/components": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/mp/messageTemplate": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/oa/mail/provider": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/views/report/ajreport/share/link": {
+      "total": 17,
+      "by_code": {
+        "TS2304": 17
+      }
+    },
+    "src/components/Editor/src": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/components/FormCreate/src/components": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/components/SimpleProcessDesignerV2/src/nodes-config/components": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/Login": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/ai1/creation/speech/my": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/ai1/creation/write/my/components": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/ai1/requestlog": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/bpm/task/todo": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/crm/statistics/customer": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/hrm/insurance/month-record": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/hrm/salary/employee-info/detail": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/hrm/salary/month-record/detail": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/infra/dataSourceConfig": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/infra/demo/demo03/inner/components": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/iot/rule/scene/form/selectors": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/oa/attendance/list": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/pay/demo/withdraw": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/pms/pm/workbench": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/stat": {
+      "total": 16,
+      "by_code": {
+        "TS2304": 16
+      }
+    },
+    "src/components/UploadFile/src": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 13,
+        "TS2339": 1,
+        "TS2345": 1
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/flow-condition": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/ai1/creation/image/my": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/ai1/creation/ocr/my/components": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/ai1/creation/ppt/my": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/ai1/creation/speech/manager": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/ai1/creation/video/my": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/ai1/creation/video/my/components": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/crm/contract/components": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/fms/config/finance-parameter": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/hrm/salary/config/tax-rule": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/im/manager/channel/message": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/iot/ota/task": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/mall/promotion/point/components": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/mall/trade/brokerage/withdraw": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/mall/trade/order": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/member/signin/config": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/mp/components/wx-msg": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/mp/tag": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/oa/schedule/calendar": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/oa/workreport/statistics": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/pay/cashier": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/pms/pm/workitem/label": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/barline": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/views/wms/home/components": {
+      "total": 15,
+      "by_code": {
+        "TS2304": 15
+      }
+    },
+    "src/components/DiyEditor/components/mobile/CouponCard": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/ai1/creation/mindmap/manager": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/ai1/knowledge/components": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/ai1/session/manager": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/bpm/model/form/PrintTemplate": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/bpm/model/form/editor": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/crm/business/detail": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/crm/contract/detail": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/crm/statistics/rank": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/fms/ledger/detail": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/hrm/performance/assessment/employee": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/hrm/performance/config/assessment-template/components": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/hrm/portal/insurance/record": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/mall/product/spu": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/mes/cal/holiday": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/mes/pro/workrecord": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/pay/app": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/pms/pm/workitem/form": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/report/ureport": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/system/sms/log": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 14
+      }
+    },
+    "src/views/wms/inventory/components": {
+      "total": 14,
+      "by_code": {
+        "TS2304": 12,
+        "TS2345": 2
+      }
+    },
+    "src/components/AppLinkInput": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/ai1/creation/asr/manager": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/ai1/creation/ocr/manager": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/bpm/processInstance": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/crm/clue/detail": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/crm/contact/detail": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/fms/ledger/subject-balance": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/fms/voucher/statistics": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/hrm/attendance/month/detail": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/hrm/performance/assessment/detail": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/hrm/portal/home": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/infra/job/logger": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/iot/thingmodel/dataSpecs": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/mall/home/components": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/mall/promotion/bargain/record": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/mall/promotion/combination/record": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/mall/trade/order/detail": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/mes/qc/batchtrace": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/mp/draft": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/oa/attendance/report": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/oa/plan/report": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/oa/schedule/list/components": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/oa/task/list/components": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/pay/demo/order": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/pay/order": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/pay/refund": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/pms/pm/iteration/list": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/pms/pm/project/components": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/report/ajreport/excel/viewer": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/system/notify/my": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/views/system/operatelog": {
+      "total": 13,
+      "by_code": {
+        "TS2304": 13
+      }
+    },
+    "src/components/RouterSearch": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/form": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/ai1/home": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/ai1/home/components": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/ai1/skill/my": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/bpm/form": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/bpm/form/editor": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/bpm/processInstance/manager": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/bpm/processInstance/report": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/crm/backlog": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/crm/receivable/detail": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/crm/receivable/plan/detail": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/crm/statistics/funnel": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/crm/statistics/performance": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/crm/statistics/portrait": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/crm/statistics/product": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/fms/ledger/multi-column": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/hrm/attendance/leave": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/hrm/employee/config": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/hrm/recruit/candidate/detail": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/im/manager/rtc": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/infra/apiAccessLog": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/infra/apiErrorLog": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/iot/alert/record": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/mp/autoReply": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/mp/draft/components": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/mp/menu": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/pay/transfer": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/line": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/system/loginlog": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/views/system/mail/log": {
+      "total": 12,
+      "by_code": {
+        "TS2304": 12
+      }
+    },
+    "src/components/UserSelectForm": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/properties": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/ai1/agent/my": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/ai1/creation/mindmap/my": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/ai1/creation/ppt/manager": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/ai1/knowledge/my": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/ai1/workflow": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/bpm/task/done": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/erp/stock/record": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/fms/config/digest/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/hrm/performance/assessment": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/iot/rule/scene": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/iot/rule/scene/form": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/iot/rule/scene/form/sections": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 7,
+        "TS18046": 4
+      }
+    },
+    "src/views/mall/statistics/product/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/mes/dv/machinery/type/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/mes/md/item/type/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/mes/pro/task/edit": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 7,
+        "TS18046": 4
+      }
+    },
+    "src/views/mes/qc/defectrecord/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/mes/tm/tool/type/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/mp/material/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/mp/user": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/oa/vehicle/components": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/pay/notify": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/pms/pm/workitem/import": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/views/pms/pm/workitem/worklog": {
+      "total": 11,
+      "by_code": {
+        "TS2304": 11
+      }
+    },
+    "src/components/DiyEditor/components/mobile/ProductList": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/base": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/ai1/creation/music/market": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/ai1/creation/ppt/my/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/ai1/mcp/my": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/crm/product/detail": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/erp/stock/check/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/erp/stock/in/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/erp/stock/move/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/erp/stock/out/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/erp/stock/stock": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/fms/home/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/fms/voucher/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/hrm/recruit/post/detail": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/im/manager/message/group": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/im/manager/message/private": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/infra/build": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/infra/demo/demo03/normal/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/mall/trade/delivery/pickUpStore/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/mes/home": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/mes/qc/pendinginspect": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/mes/wm/materialstock": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/oa/announcement/my": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/oa/attendance/my": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/oa/schedule/list": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/oa/travel/apply/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/oa/vehicle/apply/components": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/pay/wallet/balance": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/report/ajreport/dashboard": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/system/area": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/system/notify/message": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/views/system/social/user": {
+      "total": 10,
+      "by_code": {
+        "TS2304": 10
+      }
+    },
+    "src/components/CountTo/src": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/components/Descriptions/src": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/components/ExcelImportForm": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/components/Map/src": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/components/Table/src": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/ai1/creation/drama/project/components": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/ai1/creation/write/manager": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/ai1/knowledge/market": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/ai1/session": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/ai1/skill": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/ai1/usage": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/ai1/workflow/manager": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/bpm/model/definition": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/crm/statistics/performanceTarget": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/fms/ledger/auxiliary-balance": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/fms/ledger/components": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/fms/ledger/quantity-detail": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/fms/report/balance-sheet": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/fms/report/income-statement": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/hrm/attendance/month": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/hrm/portal/performance/assessment/history": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/mall/promotion/coupon": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/member/config": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/mp/material": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/pay/app/components": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/views/pms/kb/search": {
+      "total": 9,
+      "by_code": {
+        "TS2304": 9
+      }
+    },
+    "src/components/DeptSelectForm": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/components/InputPassword/src": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/creation/image/manager": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/creation/video/manager": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/creation/video/market": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/creation/write/my": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/knowledge/manager": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/mcp/manager": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/mcp/market": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/memory/my": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/ai1/skill/manager": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/crm/receivable/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/crm/receivable/plan/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/crm/statistics/product/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/erp/finance/payment/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/erp/finance/receipt/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/fms/config/auxiliary/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/fms/ledger/general": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/hrm/dept": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/hrm/portal/salary/slip": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/hrm/salary/config/config": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/im/manager/face/userItem": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/iot/ota/firmware/detail": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 7,
+        "TS18046": 1
+      }
+    },
+    "src/views/iot/rule/data/rule/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/mall/promotion/kefu": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/mall/statistics/trade": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/mall/trade/afterSale": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/mall/trade/afterSale/detail": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/mp/menu/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/mp/statistics": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/oa/task/my": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/pms/kb/favorite": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/flow": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/pie": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/report/ajreport/excel": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/system/dept/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/system/oauth2/token": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/wms/inventory/index": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/views/wms/md/item/category/components": {
+      "total": 8,
+      "by_code": {
+        "TS2304": 8
+      }
+    },
+    "src/components/DiyEditor/components/mobile/PromotionCombination": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/components/DiyEditor/components/mobile/PromotionSeckill": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/components/Sticky/src": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/layout/components/Message/src": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/ai1/agent/manager": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/ai1/agent/market": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/ai1/creation/asr/my/components": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/ai1/creation/drama/market": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/ai1/model/components": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/ai1/skill/market": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/bpm/task/copy": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/bpm/task/manager": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/crm/contract/config": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/crm/customer/poolConfig": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/fms/home": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/fms/ledger/quantity-general": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/hrm/recruit/channel/components": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/hrm/recruit/post/components": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/hrm/salary/config/option/components": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/hrm/salary/month-record/history": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/im/manager/friend": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/mall/statistics/member": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/mall/trade/afterSale/form": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/mall/trade/config": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/oa/discussion/list": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/pms/pm/project/recycle": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/views/wms/home": {
+      "total": 7,
+      "by_code": {
+        "TS2304": 7
+      }
+    },
+    "src/components/MagicCubeEditor": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/other": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/layout/components": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/layout/components/LayoutSwitcher/src": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/layout/components/Setting/src": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/layout/components/UserInfo/src": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/ai1/creation/image/market": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/erp/home": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/hrm/portal/attendance/leave": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/hrm/portal/performance/assessment/detail": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/hrm/recruit/setting/eliminate": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/im/manager/friend/request": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/im/manager/group/request": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/mall/trade/brokerage/record": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/member/point/record": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/member/signin/record": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/mes/md/unitmeasure/components": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/mes/pro/process/components": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/mp/components/wx-account-select": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/mp/freePublish": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/mp/message": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/oa/officialdoc/send/detail": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/oa/seal/components": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/pms/kb/recent": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/pms/pm/project/archive": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/percent": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/views/wms/inventory/history": {
+      "total": 6,
+      "by_code": {
+        "TS2304": 6
+      }
+    },
+    "src/components/DiyEditor/components/mobile/HotZone/components/HotZoneEditDialog": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/DiyEditor/components/mobile/MenuSwiper": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/DiyEditor/components/mobile/NavigationBar": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/DiyEditor/components/mobile/PromotionArticle": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/DiyEditor/components/mobile/PromotionPoint": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/MarkdownView": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/task": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/ai1/creation/video/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/crm/followup/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/fms/config/currency/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/fms/config/subject/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/hrm/home/hr": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/hrm/home/team": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/mall/promotion/rewardActivity/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/mall/statistics/member/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/mes/pro/andon/config": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/mp/components/wx-material-select": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/oa/officialdoc/receive/detail": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/oa/supply/item/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/pay/wallet/transaction": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/scatter": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/views/wms/md/merchant/components": {
+      "total": 5,
+      "by_code": {
+        "TS2304": 5
+      }
+    },
+    "src/components/DiyEditor/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/components/FormCreate/src": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/components/IFrame/src": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/components/MarkdownEditor": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/ai1/creation/drama/my": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/fms/components/print": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/hrm/home/team/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/hrm/insurance/scheme/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/hrm/recruit/setting/eliminate/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/hrm/salary/config/tax-rule/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/infra/redis": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/mall/home": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/mall/promotion/kefu/components/tools": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/mall/trade/delivery/pickUpOrder": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/member/tag/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/mes/pro/andon/config/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/mp/components/wx-reply": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/leave/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/mail/account/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/meetingroom/booking/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/overtime/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/regular/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/reimbursement/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/resign/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/seal/apply/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/supply/apply/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/vehicle/apply/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/oa/vehicle/return/detail": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/pms/kb/document/share": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/pms/kb/recycle": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/scale": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/wordcloud": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/system/area/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/system/role/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/wms/md/item/brand/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/views/wms/md/warehouse/components": {
+      "total": 4,
+      "by_code": {
+        "TS2304": 4
+      }
+    },
+    "src/components/DiyEditor/components/mobile/ProductCard": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/components/Permission/src": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/components/ShortcutDateRangePicker": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/components/TableColumnSetting": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/config/axios": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/layout/components/Collapse/src": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/layout/components/LocaleDropdown/src": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/utils": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/Error": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/Profile": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/ai1/agent/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/ai1/mcp/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/hrm/portal/opening-guide": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/im/manager/channel/list/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/im/manager/channel/material/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/im/manager/statistics": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/infra/druid": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/infra/server": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/infra/skywalking": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/infra/swagger": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/iot/home": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/iot/product/product/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/iot/rule/data/sink/config/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/mall/product/category/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/mall/promotion/kefu/components/message": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/member/group/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/member/level/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/mp/autoReply/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/mp/components/wx-voice-play": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/oa/announcement/list/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/oa/mail/provider/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/oa/officialdoc/template/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/oa/travel/apply/detail": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/oa/travel/reimbursement/detail": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/pms/kb/document/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/pms/kb/library/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/pms/pm/workitem/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/radar": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/report/ajreport/datasource/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/system/mail/template/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/system/notify/template/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src/views/system/sms/template/components": {
+      "total": 3,
+      "by_code": {
+        "TS2304": 3
+      }
+    },
+    "src": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/DiyEditor/components/mobile/MagicCube": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/DiyEditor/components/mobile/NavigationBar/components": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/Error/src": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/FormCreate/src/config": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/ImageViewer/src": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/custom-config": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/bpmnProcessDesigner/package/penal/time-event-config": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/directives/permission": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/layout/components/ContextMenu/src": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/layout/components/SizeDropdown/src": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/IFrame": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/Redirect": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/erp/home/components": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/hrm/performance/components": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/hrm/salary/config/change-template/components": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/mp/components/wx-location": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/mp/components/wx-msg/components": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/pms/pm/workbench/components": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/funnel": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/report/ajreport/dashboard/components/widgets/heatmap": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/report/ajreport/dashboard/designer/composables": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/views/report/jmreport": {
+      "total": 2,
+      "by_code": {
+        "TS2304": 2
+      }
+    },
+    "src/components/Card/src": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/ColorInput": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/DiyEditor/components/mobile": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/DiyEditor/components/mobile/Carousel": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/DiyEditor/components/mobile/FloatingActionButton": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/DiyEditor/components/mobile/HotZone": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/DiyEditor/components/mobile/Popover": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/DiyEditor/components/mobile/SearchBar": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/JsonEditor/src": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/components/Pagination": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/hooks/web": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/layout": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/layout/components/Footer/src": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/layout/components/Screenfull/src": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/layout/components/TagsView/src": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/layout/components/ThemeSwitch/src": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/views/hrm/performance/config/result-template/components": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/views/iot/rule/data": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/views/mall/trade/order/components": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/views/mes/wm/barcode/components": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/views/mp/components/wx-video-play": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/views/mp/hooks": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    },
+    "src/views/report/goview": {
+      "total": 1,
+      "by_code": {
+        "TS2304": 1
+      }
+    }
+  },
+  "missing_names_TS2304": {
+    "ref": 9448,
+    "computed": 1564,
+    "reactive": 1158,
+    "useMessage": 1082,
+    "onMounted": 842,
+    "useI18n": 673,
+    "watch": 579,
+    "unref": 316,
+    "nextTick": 294,
+    "useRouter": 240,
+    "useRoute": 94,
+    "onBeforeUnmount": 92,
+    "required": 73,
+    "inject": 63,
+    "Ref": 51,
+    "toRaw": 51,
+    "onActivated": 35,
+    "useAttrs": 32,
+    "provide": 31,
+    "PropType": 23,
+    "shallowRef": 17,
+    "onDeactivated": 14,
+    "defineAsyncComponent": 11,
+    "onUnmounted": 11,
+    "ElMessageBox": 8,
+    "defineComponent": 8,
+    "getCurrentInstance": 6,
+    "watchEffect": 5,
+    "markRaw": 4,
+    "toRef": 4,
+    "onBeforeRouteLeave": 3,
+    "useSlots": 2,
+    "ElTree": 1,
+    "h": 1,
+    "onBeforeMount": 1,
+    "onBeforeRouteUpdate": 1,
+    "readonly": 1,
+    "toRefs": 1
+  },
+  "representative_locations_by_code": {
+    "TS2304": [
+      {
+        "file": "src/App.vue",
+        "line": 13,
+        "column": 21,
+        "raw_line": 5
+      },
+      {
+        "file": "src/components/AppLinkInput/AppLinkSelectDialog.vue",
+        "line": 78,
+        "column": 21,
+        "raw_line": 7
+      }
+    ],
+    "TS18048": [
+      {
+        "file": "src/components/Icon/src/IconSelect.vue",
+        "line": 185,
+        "column": 82,
+        "raw_line": 655
+      }
+    ],
+    "TS2339": [
+      {
+        "file": "src/components/UploadFile/src/UploadFile.vue",
+        "line": 216,
+        "column": 21,
+        "raw_line": 970
+      },
+      {
+        "file": "src/views/ai1/creation/drama/project/canvas/index.vue",
+        "line": 356,
+        "column": 25,
+        "raw_line": 1437
+      }
+    ],
+    "TS2345": [
+      {
+        "file": "src/components/UploadFile/src/UploadImgs.vue",
+        "line": 173,
+        "column": 29,
+        "raw_line": 981
+      },
+      {
+        "file": "src/views/fms/report/cash-flow-statement/index.vue",
+        "line": 388,
+        "column": 70,
+        "raw_line": 5519
+      }
+    ],
+    "TS18046": [
+      {
+        "file": "src/views/ai1/creation/drama/project/form/AssetStep.vue",
+        "line": 272,
+        "column": 45,
+        "raw_line": 1545
+      },
+      {
+        "file": "src/views/iot/ota/firmware/detail/index.vue",
+        "line": 31,
+        "column": 74,
+        "raw_line": 8107
+      }
+    ],
+    "TS2554": [
+      {
+        "file": "src/views/ai1/creation/speech/my/components/SpeechDetailDrawer.vue",
+        "line": 168,
+        "column": 9,
+        "raw_line": 2153
+      }
+    ],
+    "TS2322": [
+      {
+        "file": "src/views/ai1/knowledge/my/retrieval/index.vue",
+        "line": 444,
+        "column": 48,
+        "raw_line": 2421
+      }
+    ],
+    "TS2538": [
+      {
+        "file": "src/views/bpm/oa/leave/create.vue",
+        "line": 168,
+        "column": 14,
+        "raw_line": 3059
+      }
+    ]
+  },
+  "non_TS2304_locations": [
+    {
+      "file": "src/components/Icon/src/IconSelect.vue",
+      "line": 185,
+      "column": 82,
+      "raw_line": 655,
+      "code": "TS18048"
+    },
+    {
+      "file": "src/components/UploadFile/src/UploadFile.vue",
+      "line": 216,
+      "column": 21,
+      "raw_line": 970,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/components/UploadFile/src/UploadImgs.vue",
+      "line": 173,
+      "column": 29,
+      "raw_line": 981,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/ai1/creation/drama/project/canvas/index.vue",
+      "line": 356,
+      "column": 25,
+      "raw_line": 1437,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/ai1/creation/drama/project/canvas/index.vue",
+      "line": 399,
+      "column": 25,
+      "raw_line": 1438,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/ai1/creation/drama/project/director/index.vue",
+      "line": 411,
+      "column": 25,
+      "raw_line": 1520,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/ai1/creation/drama/project/director/index.vue",
+      "line": 475,
+      "column": 25,
+      "raw_line": 1521,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/ai1/creation/drama/project/form/AssetStep.vue",
+      "line": 272,
+      "column": 45,
+      "raw_line": 1545,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/ai1/creation/speech/my/components/SpeechDetailDrawer.vue",
+      "line": 168,
+      "column": 9,
+      "raw_line": 2153,
+      "code": "TS2554"
+    },
+    {
+      "file": "src/views/ai1/knowledge/my/retrieval/index.vue",
+      "line": 444,
+      "column": 48,
+      "raw_line": 2421,
+      "code": "TS2322"
+    },
+    {
+      "file": "src/views/ai1/knowledge/my/retrieval/index.vue",
+      "line": 454,
+      "column": 7,
+      "raw_line": 2422,
+      "code": "TS2322"
+    },
+    {
+      "file": "src/views/bpm/oa/leave/create.vue",
+      "line": 168,
+      "column": 14,
+      "raw_line": 3059,
+      "code": "TS2538"
+    },
+    {
+      "file": "src/views/fms/report/cash-flow-statement/index.vue",
+      "line": 388,
+      "column": 70,
+      "raw_line": 5519,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/fms/report/cash-flow-statement/index.vue",
+      "line": 389,
+      "column": 67,
+      "raw_line": 5521,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/fms/voucher/create/index.vue",
+      "line": 1087,
+      "column": 65,
+      "raw_line": 5614,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/fms/voucher/create/index.vue",
+      "line": 1099,
+      "column": 15,
+      "raw_line": 5615,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/fms/voucher/create/index.vue",
+      "line": 1101,
+      "column": 79,
+      "raw_line": 5616,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/fms/voucher/create/index.vue",
+      "line": 1131,
+      "column": 34,
+      "raw_line": 5618,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/hrm/employee/EmployeeCreateFromUserForm.vue",
+      "line": 197,
+      "column": 14,
+      "raw_line": 6058,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/hrm/salary/employee-info/SalaryEmployeeInfoForm.vue",
+      "line": 206,
+      "column": 39,
+      "raw_line": 6956,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/hrm/salary/employee-info/SalaryEmployeeInfoForm.vue",
+      "line": 206,
+      "column": 77,
+      "raw_line": 6957,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/hrm/salary/employee-info/SalaryEmployeeInfoForm.vue",
+      "line": 395,
+      "column": 79,
+      "raw_line": 6959,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/iot/ota/firmware/detail/index.vue",
+      "line": 31,
+      "column": 74,
+      "raw_line": 8107,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/iot/rule/scene/form/configs/DeviceTriggerConfig.vue",
+      "line": 296,
+      "column": 54,
+      "raw_line": 8344,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/iot/rule/scene/form/configs/SubConditionGroupConfig.vue",
+      "line": 142,
+      "column": 55,
+      "raw_line": 8364,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/iot/rule/scene/form/configs/TimerConditionGroupConfig.vue",
+      "line": 168,
+      "column": 54,
+      "raw_line": 8366,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/iot/rule/scene/form/sections/ActionSection.vue",
+      "line": 215,
+      "column": 59,
+      "raw_line": 8403,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/iot/rule/scene/form/sections/ActionSection.vue",
+      "line": 216,
+      "column": 57,
+      "raw_line": 8404,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/iot/rule/scene/form/sections/TriggerSection.vue",
+      "line": 209,
+      "column": 59,
+      "raw_line": 8408,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/iot/rule/scene/form/sections/TriggerSection.vue",
+      "line": 210,
+      "column": 60,
+      "raw_line": 8409,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/mes/pro/task/edit/index.vue",
+      "line": 69,
+      "column": 13,
+      "raw_line": 11066,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/mes/pro/task/edit/index.vue",
+      "line": 70,
+      "column": 20,
+      "raw_line": 11067,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/mes/pro/task/edit/index.vue",
+      "line": 71,
+      "column": 18,
+      "raw_line": 11068,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/mes/pro/task/edit/index.vue",
+      "line": 72,
+      "column": 19,
+      "raw_line": 11069,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/pms/pm/project/detail/ProjectGantt.vue",
+      "line": 202,
+      "column": 42,
+      "raw_line": 14743,
+      "code": "TS2339"
+    },
+    {
+      "file": "src/views/report/ajreport/dashboard/components/widgets/texts/widgetTable.vue",
+      "line": 362,
+      "column": 37,
+      "raw_line": 15409,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/wms/inventory/components/InventorySelect.vue",
+      "line": 279,
+      "column": 95,
+      "raw_line": 16570,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/wms/inventory/components/InventorySelect.vue",
+      "line": 284,
+      "column": 18,
+      "raw_line": 16571,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderForm.vue",
+      "line": 313,
+      "column": 79,
+      "raw_line": 16744,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderForm.vue",
+      "line": 316,
+      "column": 67,
+      "raw_line": 16747,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderForm.vue",
+      "line": 319,
+      "column": 69,
+      "raw_line": 16750,
+      "code": "TS2345"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderPrint.vue",
+      "line": 100,
+      "column": 59,
+      "raw_line": 16758,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderPrint.vue",
+      "line": 104,
+      "column": 59,
+      "raw_line": 16759,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderPrint.vue",
+      "line": 107,
+      "column": 56,
+      "raw_line": 16760,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderPrint.vue",
+      "line": 209,
+      "column": 44,
+      "raw_line": 16767,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/check/CheckOrderPrint.vue",
+      "line": 212,
+      "column": 41,
+      "raw_line": 16769,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/movement/MovementOrderPrint.vue",
+      "line": 71,
+      "column": 59,
+      "raw_line": 16818,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/movement/MovementOrderPrint.vue",
+      "line": 75,
+      "column": 56,
+      "raw_line": 16819,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/receipt/ReceiptOrderPrint.vue",
+      "line": 75,
+      "column": 59,
+      "raw_line": 16859,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/receipt/ReceiptOrderPrint.vue",
+      "line": 79,
+      "column": 56,
+      "raw_line": 16860,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/shipment/ShipmentOrderPrint.vue",
+      "line": 75,
+      "column": 59,
+      "raw_line": 16900,
+      "code": "TS18046"
+    },
+    {
+      "file": "src/views/wms/order/shipment/ShipmentOrderPrint.vue",
+      "line": 79,
+      "column": 56,
+      "raw_line": 16901,
+      "code": "TS18046"
+    }
+  ],
+  "count_rules": "One error TSnnnn: header = one diagnostic, not a distinct defect. Paths match diagnostic owner, not inferred cause. Group src/views by next directory; other src by first subdirectory; src root files separately. Exact parent directories are exclusive (not recursive). Each non-TS2304 entry includes raw 1-based log line."
+}
