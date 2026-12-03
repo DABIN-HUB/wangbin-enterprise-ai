@@ -109,6 +109,8 @@
 
 ## 强制 ADR 双向追溯
 
+**TECH-005 / AC-TECH-005，2026-12-03：** `DEV-TECH-005-02` 的[联调卡](../development/evidence/t02/DEV-TECH-005-02/contract.md)已按固定版接口文档独立复核，只证明卡片准确，不证明引擎能力或 ADR-001/002 的隔离效果。尚无获批实例的运行回执。
+
 **T02，2026-12-03：** TECH-002 / AC-TECH-002 的两个叶项已分别固定[待匹配的模块源码与 POM](../development/BLOCKED-ITEMS.md)。这是交付前的版本比对输入；两份正式 DDL、权限和迁移均无验收回执。不改变原需求、ADR、Task 状态或 AC。
 
 **T02 第三轮：** TECH-004 / AC-TECH-004 → [精确前端 Git 提交的命令行实测及页级阻断](../development/evidence/t02/DEV-TECH-004-03/qa.md)。修复不撤销原始失败记录；命令通过不代替真实交互，不改变母需求验收标准。

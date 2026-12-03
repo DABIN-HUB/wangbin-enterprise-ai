@@ -206,7 +206,7 @@
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
 | DEV-TECH-005-01 | 锁定引擎发行物 | 用固定 tag/commit 核镜像 digest、API 文档与依赖，不能用 DEV 文档替代 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `e6662a3795f3aa39042d38383777bffa14fcd8aa`（[发行物 QA](evidence/t02/DEV-TECH-005-01/qa.md)）；无前端变更 |
-| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | BLOCKED | — |
+| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | BLOCKED | 无运行验收提交；[联调卡](evidence/t02/DEV-TECH-005-02/contract.md)仅通过独立静态 QA，实例 NOT_TESTED |
 
 ### TECH-004 · P0 · T02 · TS
 
