@@ -1,5 +1,12 @@
 # 开发状态｜T02 技术准入
 
+## 2026-12-03｜DEV-TECH-005-02：服务端文档上传与解析
+
+- [RagFlowDocumentClient.java](../../yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/framework/ai/core/ragflow/RagFlowDocumentClient.java) 实现单文档上传、解析提交、按 ID 回读。提交前核库、文档和未开始状态；返回受理不等于分块就绪。类未自动装配，没有对外 API、页面或 SQL 变更。
+- 独立初审发现成功回包丢失实际 HTTP 状态。修订后上传与状态读取返回各自的 HTTP/业务码，解析提交前的 GET 与实际 POST 分开；未观察到的码不补 200/0。修订源码 SHA-256 `ea6aa8d2020865de48f666ff2329621e5c4c971f8c481235115540ea4340d805`。
+- 独立复核对上述修订源码签认 PASS：上传、状态回读、解析提交三处的调用者都能取得脱敏回执，前置读取与提交可区分；初审的唯一回执缺口已关闭。这是源码裁决，不是实例验收。
+- 本地验证：JDK 25、Maven 3.6.3、AI1 原 POM 离线 `-Dmaven.test.skip=true compile`，591 个生产源编译成功；`javap` 核对三个公开方法的实际返回类型。初次沿用另一镜像 ID 的离线 settings 未能解析缓存插件，改用与缓存匹配的 settings 后编译；未更改 POM、依赖或测试。本次没有请求真实引擎、模型或数据库。`DEV-TECH-005-02` 仍为 BLOCKED，实例 NOT_TESTED。
+
 ## 2026-12-03｜长期分支与实际可执行队列
 
 **DEV-TECH-005-02：** [固定版 RAGFlow 联调卡](evidence/t02/DEV-TECH-005-02/contract.md)经独立静态 QA 核对，无需修订，文档 PASS。复核绑定卡片原文 4,988 字节，SHA-256 `6b3474f50cfbb6143e834036b6b25b4e6ea611d8405f08f3d15656288dbb3221`。已查建库/上传的对象 ID、解析受理与终态的区别，以及限域检索、聚合与引用的判据；未启动或连接引擎，业务请求、引擎及模型调用均为 0。企业隔离、撤权及模型输入均未实测。叶项仍 BLOCKED，运行 NOT_TESTED，`AC-TECH-005` 和 T02 不放行。
