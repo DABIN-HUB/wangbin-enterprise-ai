@@ -206,7 +206,7 @@
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
 | DEV-TECH-005-01 | 锁定引擎发行物 | 用固定 tag/commit 核镜像 digest、API 文档与依赖，不能用 DEV 文档替代 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `e6662a3795f3aa39042d38383777bffa14fcd8aa`（[发行物 QA](evidence/t02/DEV-TECH-005-01/qa.md)）；无前端变更 |
-| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | BLOCKED | [单租户引擎检索及引用回读](evidence/t02/local-runtime-2026-12-03.md)；[Java 客户端编译与静态复核](DEVELOPMENT-STATUS.md)；[联调卡](evidence/t02/DEV-TECH-005-02/contract.md)。原生 API 与 StarCore 企业授权分开裁决，待本叶独立签核 |
+| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | BLOCKED | [独立 QA：PARTIAL，单租户引擎正例通过](evidence/t02/local-runtime-2026-12-03.md)；[联调卡](evidence/t02/DEV-TECH-005-02/contract.md)要求的跨企业拒绝、空范围调用前拒绝及共享撤权负例未测。Java 客户端不是本次运行入口 |
 
 ### TECH-004 · P0 · T02 · TS
 
