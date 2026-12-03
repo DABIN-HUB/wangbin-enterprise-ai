@@ -111,6 +111,8 @@
 
 **TECH-005 / AC-TECH-005，2026-12-03：** `DEV-TECH-005-02` 的[联调卡](../development/evidence/t02/DEV-TECH-005-02/contract.md)与[客户端实现及本地验证](../development/DEVELOPMENT-STATUS.md)分别记录固定文档合同和实际 Go 源码格式。上传、提交、状态与可用分块回读的代码、编译和静态复核不替代真实引擎检索和 ADR-001/002 的企业权限验收。
 
+**后续运行证据（TECH-004/005/006）：** [本机运行记录](../development/evidence/t02/local-runtime-2026-12-03.md)分别给出组件行为、单租户引擎检索正例及基础框架独立目标恢复。未经过真实整页、StarCore 的企业 ACL 或失败回退，不放行对应的完整 AC。
+
 **T02，2026-12-03：** TECH-002 / AC-TECH-002 的两个叶项已分别固定[待匹配的模块源码与 POM](../development/BLOCKED-ITEMS.md)。这是交付前的版本比对输入；两份正式 DDL、权限和迁移均无验收回执。不改变原需求、ADR、Task 状态或 AC。
 
 **T02 第三轮：** TECH-004 / AC-TECH-004 → [精确前端 Git 提交的命令行实测及页级阻断](../development/evidence/t02/DEV-TECH-004-03/qa.md)。修复不撤销原始失败记录；命令通过不代替真实交互，不改变母需求验收标准。

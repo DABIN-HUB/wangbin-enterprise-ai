@@ -1,6 +1,6 @@
 # DEV-TECH-005-02｜固定版 RAGFlow 联调对照卡
 
-**用途：** 隔离环境获批后，验证 `AC-TECH-005` 的基本接口合同。此卡不是执行回执：业务请求、引擎或模型调用均为 0，运行 **NOT_TESTED**，叶任务 **BLOCKED**。不新增对外 API，不改变 ADR-001/002。
+**用途：** 在隔离环境验证 `AC-TECH-005` 的基本接口合同。制卡时业务请求为 0；后续[本机单租户原生 API 实测](../local-runtime-2026-12-03.md)覆盖建库、上传、解析、限域检索和块引用。该运行与 StarCore 企业权限验收分开；本卡不新增对外 API，不改变 ADR-001/002。
 
 **输入：** RAGFlow `v1.0.0`，源码提交 `db1cd5929a7885a3074547791f5ecc4d2f891739` 中的 `docs/references/http_api_reference.md`（原文 240,523 字节，SHA-256 `ebee54323df39e03489699e5b198df48a95f39b3a21ef1d4042086c5284133fb`）。以下行号为原始 Markdown 的 1 起始行号。镜像与平台摘要另见[固定发行物](../DEV-TECH-005-01/qa.md)；未证明该镜像由该源码提交构建。StarCore 侧责任见[集成设计 §§4–7](../../../../product-plan/RAGFLOW-INTEGRATION-DESIGN.md)。
 

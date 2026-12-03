@@ -206,7 +206,7 @@
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
 | DEV-TECH-005-01 | 锁定引擎发行物 | 用固定 tag/commit 核镜像 digest、API 文档与依赖，不能用 DEV 文档替代 | 无任务依赖；须阶段批准 | COMPLETED | 后端 `e6662a3795f3aa39042d38383777bffa14fcd8aa`（[发行物 QA](evidence/t02/DEV-TECH-005-01/qa.md)）；无前端变更 |
-| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | BLOCKED | [状态兼容、可用分块回读、编译及静态复核](DEVELOPMENT-STATUS.md)；[联调卡](evidence/t02/DEV-TECH-005-02/contract.md)。这些证据不含业务链路运行验收 |
+| DEV-TECH-005-02 | 验收选定版本基本合同 | 经授权环境串联 Dataset、Document、解析与检索回执，HTTP 200 不充当隔离验证 | DEV-TECH-005-01 | BLOCKED | [单租户引擎检索及引用回读](evidence/t02/local-runtime-2026-12-03.md)；[Java 客户端编译与静态复核](DEVELOPMENT-STATUS.md)；[联调卡](evidence/t02/DEV-TECH-005-02/contract.md)。原生 API 与 StarCore 企业授权分开裁决，待本叶独立签核 |
 
 ### TECH-004 · P0 · T02 · TS
 
@@ -240,7 +240,7 @@
 | Task ID | 功能/新增交付 | 独立测试用例与本行验收标准（行为→可观察结果） | 直接依赖 Task ID | 状态 | Commit SHA |
 |---|---|---|---|---|---|
 | DEV-TECH-006-01 | 核定环境权限和用途 | 列环境、资源所有人、脱敏样本、模型准用、凭证托管，缺授权不接真实数据 | 无任务依赖；须阶段批准 | BLOCKED | 后端 `60c1b8c4254a3b606241af4c70239dd512d656ad`（[阻断证据](evidence/t02/DEV-TECH-006-01/qa.md)，非完成提交）；无前端变更 |
-| DEV-TECH-006-02 | 演练验证环境恢复 | 在获准隔离库备份并恢复到独立目标，对记录数、访问范围及失败回退取证 | DEV-TECH-006-01 | NOT_STARTED | — |
+| DEV-TECH-006-02 | 演练验证环境恢复 | 在获准隔离库备份并恢复到独立目标，对记录数、访问范围及失败回退取证 | DEV-TECH-006-01 | NOT_STARTED | [已独立恢复基础框架数据](evidence/t02/local-runtime-2026-12-03.md)，不代替原前置、应用访问范围或失败回退；本叶尚未正式放行 |
 
 ### KB-014 · P0 · T02 · LIB
 
