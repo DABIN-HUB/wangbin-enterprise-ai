@@ -1,5 +1,16 @@
 # Git 与交付记录
 
+## 2026-12-03｜两仓唯一长期分支
+
+`develop/starcore-enterprise-ai` 此前在两仓本地和 `origin` 均不存在。检查两个主目录和两个历史工作树均干净，并验证主目录旧 HEAD 是各自技术提交的祖先后，在主目录各建一次长期分支。普通 push 首次建远端 ref；以下为对该精确 ref 的首次回读，不是产品发布：
+
+| 仓库 | 本地起点＝当时远端 HEAD | 回读时间（UTC+08:00） |
+|---|---|---|
+| 后端 | `ca5adfb13342ab68f73320c14a7eca1302d3f5ed` | 2026-12-03 08:45:47 |
+| 前端 | `ff3979a93cb959ac1e33298b91a5da298c3c6b7b` | 2026-12-03 08:45:58 |
+
+不创建空提交，不改历史 ref，不新增工作树。后续只向本仓上述长期分支同步；历次旧分支回执保留其观察日期。
+
 ## MGMT-BASELINE-01：文档交付，不是部署或发布
 
 | 项目 | 证据/范围 |
@@ -24,7 +35,7 @@ git ls-remote --heads origin refs/heads/docs/t01-product-plan
 
 1. 查看双仓真实根、branch、HEAD、索引和未跟踪文件；核准 origin 的 fetch/push 目标，不输出认证信息。遇到未知修改先保护，禁止 reset/clean 清场。
 2. 用 Task/需求、受权文件白名单和通过验证的精确内容定义提交；查新增业务 SQL 与测试目录、敏感材料、物理/暂存内容。只暂存允许文件，核对 staged 文件集和 `git diff --cached --check`。
-3. 独立 QA 结论与 Git 交付分离。允许明确标识的失败备份，不能称合格候选。commit 后核 parent、实际文件范围、blob；普通 push 到精确目标。禁止 force push、自动 rebase、自动 merge，不自行打 tag 或发布。
+3. 独立 QA 结论与 Git 交付分离。允许明确标识的失败备份，不能称合格候选。commit 后核 parent、实际文件范围、blob；普通 push 到精确目标。禁止 force push、rebase、merge，不自行打 tag 或发布。
 4. 对相同远端执行 `git ls-remote --heads origin <精确引用>`，比较完整 SHA；超时先回读，非快进或不匹配停止，不通过强推解决。记下观察时间、仓库、分支、本地 SHA、远端 SHA、工作区及 QA 范围。
 
 ## 后续轮次回执字段
