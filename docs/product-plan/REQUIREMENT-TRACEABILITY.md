@@ -109,7 +109,7 @@
 
 ## 强制 ADR 双向追溯
 
-**TECH-005 / AC-TECH-005，2026-12-03：** `DEV-TECH-005-02` 的[联调卡](../development/evidence/t02/DEV-TECH-005-02/contract.md)已按固定版接口文档独立复核；[客户端实现及本地验证](../development/DEVELOPMENT-STATUS.md)覆盖上传、解析提交和状态回读。编译不证明引擎能力或 ADR-001/002 的隔离效果。尚无获批实例的运行回执。
+**TECH-005 / AC-TECH-005，2026-12-03：** `DEV-TECH-005-02` 的[联调卡](../development/evidence/t02/DEV-TECH-005-02/contract.md)与[客户端实现及本地验证](../development/DEVELOPMENT-STATUS.md)分别记录固定文档合同和实际 Go 源码格式。上传、提交、状态与可用分块回读的代码、编译和静态复核不替代真实引擎检索和 ADR-001/002 的企业权限验收。
 
 **T02，2026-12-03：** TECH-002 / AC-TECH-002 的两个叶项已分别固定[待匹配的模块源码与 POM](../development/BLOCKED-ITEMS.md)。这是交付前的版本比对输入；两份正式 DDL、权限和迁移均无验收回执。不改变原需求、ADR、Task 状态或 AC。
 

@@ -12,6 +12,8 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.net.URI;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -102,11 +104,38 @@ public final class RagFlowDocumentClient {
         Reply<JsonNode> reply = exchange(client.get().uri(DATASET_PATH + "/documents?id={id}", ref.datasetId(),
                 ref.documentId()), false);
         JsonNode doc = onlyDocument(reply.value().path("docs"), reply.receipt(), false);
-        if (!ref.documentId().equals(text(doc.path("id")))
-                || !ref.datasetId().equals(text(doc.path("knowledgebase_id")))) {
+        // 1.0 的 Go handler 与同一版本文档的旧示例使用不同字段；不拼接两套不完整的回包。
+        boolean current = doc.has("dataset_id") || doc.has("ingestion_status");
+        boolean legacy = doc.has("knowledgebase_id") || doc.has("run");
+        if (!ref.documentId().equals(text(doc.path("id"))) || (!current && !legacy)
+                || (current && (!ref.datasetId().equals(text(doc.path("dataset_id"))) || !doc.has("ingestion_status")))
+                || (legacy && (!ref.datasetId().equals(text(doc.path("knowledgebase_id"))) || !doc.has("run")))) {
             throw unconfirmed(reply.receipt(), false);
         }
-        JsonNode run = doc.path("run");
+        ParseStatus status = current ? ingestionStatus(doc.path("ingestion_status")) : legacyStatus(doc.path("run"));
+        if (current && legacy && (status.state() == ParseState.UNKNOWN || status.state() != legacyStatus(doc.path("run")).state())) {
+            throw unconfirmed(reply.receipt(), false);
+        }
+        return new Reply<>(reply.receipt(), status);
+    }
+
+    private static ParseStatus ingestionStatus(JsonNode run) {
+        String value = text(run);
+        ParseState state = switch (value) {
+            case "UNSTART" -> ParseState.UNSTART;
+            case "CREATED" -> ParseState.CREATED;
+            case "SCHEDULED" -> ParseState.SCHEDULE;
+            case "RUNNING" -> ParseState.RUNNING;
+            case "STOPPING" -> ParseState.STOPPING;
+            case "STOPPED" -> ParseState.CANCEL;
+            case "COMPLETED" -> ParseState.DONE;
+            case "FAILED" -> ParseState.FAIL;
+            case null, default -> ParseState.UNKNOWN;
+        };
+        return new ParseStatus(state, run.getNodeType().name(), state == ParseState.UNKNOWN ? null : value);
+    }
+
+    private static ParseStatus legacyStatus(JsonNode run) {
         boolean integer = run.isIntegralNumber();
         String value = integer ? run.toString() : text(run);
         ParseState state = switch (value) {
@@ -118,8 +147,52 @@ public final class RagFlowDocumentClient {
             case "5", "SCHEDULE" -> ParseState.SCHEDULE;
             case null, default -> ParseState.UNKNOWN;
         };
-        return new Reply<>(reply.receipt(), new ParseStatus(state, run.getNodeType().name(),
-                state == ParseState.UNKNOWN ? null : value));
+        return new ParseStatus(state, run.getNodeType().name(), state == ParseState.UNKNOWN ? null : value);
+    }
+
+    /** 读取指定文档的一页分块。仅返回本页中启用且有正文的块 ID；不返回正文、文件名或定位信息。
+     * 调用者先核权限和文档版本，再独立判断解析终态、预期块和代次，本回读不授予检索权限。 */
+    public Reply<ChunkPage> readChunkPage(DocumentRef ref, int page, int pageSize) {
+        Objects.requireNonNull(ref, "Document reference required");
+        if (page < 1 || pageSize < 1 || pageSize > 100) {
+            throw new IllegalArgumentException("Invalid RAGFlow pagination");
+        }
+        Reply<JsonNode> reply = exchange(client.get().uri(DATASET_PATH
+                + "/documents/{id}/chunks?page={page}&page_size={size}", ref.datasetId(), ref.documentId(),
+                page, pageSize), false);
+        JsonNode data = reply.value();
+        JsonNode doc = data.path("doc");
+        JsonNode total = data.path("total");
+        JsonNode chunks = data.path("chunks");
+        long offset = (page - 1L) * pageSize;
+        if (!ref.datasetId().equals(text(doc.path("dataset_id"))) || !ref.documentId().equals(text(doc.path("id")))
+                || !chunks.isArray() || chunks.size() > pageSize || !total.isIntegralNumber()
+                || !total.canConvertToLong() || total.longValue() < 0
+                || (!chunks.isEmpty() && offset + chunks.size() > total.longValue())) {
+            throw unconfirmed(reply.receipt(), false);
+        }
+        var seen = new HashSet<String>();
+        var available = new ArrayList<String>();
+        for (JsonNode chunk : chunks) {
+            String id = text(chunk.path("id"));
+            JsonNode enabled = chunk.path("available");
+            if (!ref.documentId().equals(text(chunk.path("document_id")))
+                    || (chunk.has("dataset_id") && !ref.datasetId().equals(text(chunk.path("dataset_id")))) || id == null
+                    || !OBJECT_ID.matcher(id).matches() || (chunk.has("chunk_id") && !id.equals(text(chunk.path("chunk_id"))))
+                    || !seen.add(id) || !enabled.isBoolean()) {
+                throw unconfirmed(reply.receipt(), false);
+            }
+            if (enabled.booleanValue()) {
+                String content = text(chunk.path("content"));
+                if (content == null) {
+                    throw unconfirmed(reply.receipt(), false);
+                }
+                if (!content.isBlank()) {
+                    available.add(id);
+                }
+            }
+        }
+        return new Reply<>(reply.receipt(), new ChunkPage(ref, page, total.longValue(), available));
     }
 
     private Reply<JsonNode> exchange(WebClient.RequestHeadersSpec<?> request, boolean mutation) {
@@ -181,6 +254,13 @@ public final class RagFlowDocumentClient {
 
     public record Reply<T>(Receipt receipt, T value) {}
 
+    /** total 是引擎的总数，不是本页可用块数。 */
+    public record ChunkPage(DocumentRef document, int page, long total, List<String> availableChunkIds) {
+        public ChunkPage {
+            availableChunkIds = List.copyOf(availableChunkIds);
+        }
+    }
+
     /** 前置 GET 与解析 POST 是两次独立的请求，各自保留回执。 */
     public record ParseSubmission(Reply<ParseStatus> precheck, Receipt accepted) {}
 
@@ -191,7 +271,7 @@ public final class RagFlowDocumentClient {
         }
     }
 
-    public enum ParseState { UNSTART, SCHEDULE, RUNNING, CANCEL, FAIL, DONE, UNKNOWN }
+    public enum ParseState { UNSTART, SCHEDULE, RUNNING, CANCEL, FAIL, DONE, UNKNOWN, CREATED, STOPPING }
 
     /** 保留已识别的原始值及 JSON 类型；未知值不回显外部任意文本。 */
     public record ParseStatus(ParseState state, String wireType, String recognizedValue) {}

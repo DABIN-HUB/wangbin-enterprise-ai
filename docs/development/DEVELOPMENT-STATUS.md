@@ -1,5 +1,11 @@
 # 开发状态｜T02 技术准入
 
+## 2026-12-03｜DEV-TECH-005-02：文档状态兼容与可用分块回读
+
+- 固定源码 `db1cd5929a7885a3074547791f5ecc4d2f891739` 的 `internal/handler/document.go` 列表返回 `dataset_id`、`ingestion_status`，同版 API 文档示例使用 `knowledgebase_id`、`run`。客户端分别识别完整格式，归属或状态冲突时拒绝，不以字段缺失补成未开始。仅 `UNSTART` 可提交。`COMPLETED`/旧格式 `DONE` 只是引擎终态，不是访问权限。
+- `readChunkPage` 逐页核对库、文档、块标识与启用状态，仅交回正文非空白的已启用块 ID；回包不向调用者透出正文。独立初审指出双 ID 冲突未拒绝、非空分页超出总量两处问题；修订后二者均通过独立静态复核。修订源 SHA-256 `feb6367e5ce6009e32ca272337ed6be281b94a444b900d3350772c27def46293`，JDK 25 离线编译 591 个生产源成功，未运行单元测试。
+- 在本机核实 `linux/amd64` 引擎镜像摘要，容器内 `VERSION` 为 `v1.0.0`；此交付不包含引擎业务请求或企业权限验收。实例实测另记，叶项和阶段状态不变。框架基础服务运行结果见[数据库变更登记](DATABASE-CHANGE-REGISTER.md)，不代表 AI1/PMS 已装配。
+
 ## 2026-12-03｜DEV-TECH-005-02：服务端文档上传与解析
 
 - [RagFlowDocumentClient.java](../../yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/framework/ai/core/ragflow/RagFlowDocumentClient.java) 实现单文档上传、解析提交、按 ID 回读。提交前核库、文档和未开始状态；返回受理不等于分块就绪。类未自动装配，没有对外 API、页面或 SQL 变更。
