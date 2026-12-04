@@ -17,11 +17,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
 
 /**
- * RAGFlow 1.0 内置解析客户端。仅供已授权的服务端调用者使用；不注册 Bean、不启动任务。
+ * RAGFlow 1.0 文档解析与单文档检索客户端。仅供已授权的服务端调用者使用；不注册 Bean、不启动任务。
  * 引擎对象引用不是业务授权。调用者负责决定原件、数据集、模型处理权限和并发提交互斥。
  */
 public final class RagFlowDocumentClient {
@@ -195,6 +196,83 @@ public final class RagFlowDocumentClient {
         return new Reply<>(reply.receipt(), new ChunkPage(ref, page, total.longValue(), available));
     }
 
+    /**
+     * 在服务端当前授权的一个文档内检索。先取有效投影，再校验整份回包，最后按实际命中重新授权。
+     * 不接受调用方传入的引擎过滤参数；拒绝、超时和协议错误均不退为整库检索或成功的空结果。
+     */
+    public Reply<RetrievalResult> retrieve(String question, int limit, RetrievalAuthorizer authorizer) {
+        if (question == null || question.isBlank() || question.length() > 16_384 || limit < 1 || limit > 100) {
+            throw new IllegalArgumentException("Invalid RAGFlow retrieval input");
+        }
+        Receipt notSent = new Receipt(null, null);
+        RetrievalScope scope = requireScope(authorizer, Set.of(), notSent);
+        DocumentRef ref = scope.document();
+        Reply<JsonNode> reply = exchange(client.post().uri("/api/v1/retrieval")
+                .contentType(MediaType.APPLICATION_JSON).bodyValue(Map.of(
+                        "question", question, "dataset_ids", List.of(ref.datasetId()),
+                        "document_ids", List.of(ref.documentId()), "page", 1, "page_size", limit,
+                        "rerank_candidates_count", limit, "use_kg", false, "include_knowledge_compilation", false)), false);
+        JsonNode data = reply.value();
+        Receipt receipt = reply.receipt();
+        JsonNode total = data.path("total");
+        JsonNode chunks = data.path("chunks");
+        JsonNode aggs = data.path("doc_aggs");
+        if (!nonnegativeLong(total) || !chunks.isArray() || chunks.size() > limit || chunks.size() > total.longValue()
+                || !aggs.isArray() || aggs.size() != (total.longValue() == 0 ? 0 : 1)
+                || (total.longValue() > 0 && chunks.isEmpty())) {
+            throw unconfirmed(receipt, false);
+        }
+        // 聚合覆盖所有候选，不一定等于本页命中数。不把文档名、计数或原始响应返回给上层。
+        for (JsonNode agg : aggs) {
+            JsonNode count = agg.path("count");
+            if (!ref.documentId().equals(text(agg.path("doc_id"))) || !matchesIfPresent(agg, "document_id", ref.documentId())
+                    || !matchesIfPresent(agg, "dataset_id", ref.datasetId()) || !matchesIfPresent(agg, "kb_id", ref.datasetId())
+                    || !matchesIfPresent(agg, "knowledgebase_id", ref.datasetId())
+                    || !nonnegativeLong(count) || count.longValue() != total.longValue()) {
+                throw unconfirmed(receipt, false);
+            }
+        }
+        var ids = new HashSet<String>();
+        var hits = new ArrayList<RetrievalHit>(chunks.size());
+        for (JsonNode chunk : chunks) {
+            String id = text(chunk.path("id"));
+            String content = text(chunk.path("content"));
+            if (id == null || !OBJECT_ID.matcher(id).matches() || !ids.add(id) || content == null || content.isBlank()
+                    || !ref.datasetId().equals(text(chunk.path("dataset_id"))) || !ref.documentId().equals(text(chunk.path("document_id")))
+                    || !matchesIfPresent(chunk, "chunk_id", id) || !matchesIfPresent(chunk, "kb_id", ref.datasetId())
+                    || !matchesIfPresent(chunk, "knowledgebase_id", ref.datasetId()) || !matchesIfPresent(chunk, "doc_id", ref.documentId())) {
+                throw unconfirmed(receipt, false);
+            }
+            hits.add(new RetrievalHit(id, content));
+        }
+        // 即便零命中也重读；失效、切换身份/企业/版本/代次或不能证明全部块有权时，整批丢弃。
+        RetrievalResult result = new RetrievalResult(scope, ids, hits, receipt);
+        result.requireCurrent(authorizer);
+        return new Reply<>(receipt, result);
+    }
+
+    private static boolean matchesIfPresent(JsonNode node, String field, String expected) {
+        return !node.has(field) || expected.equals(text(node.path(field)));
+    }
+
+    private static boolean nonnegativeLong(JsonNode value) {
+        return value.isIntegralNumber() && value.canConvertToLong() && value.longValue() >= 0;
+    }
+
+    private static RetrievalScope requireScope(RetrievalAuthorizer authorizer, Set<String> ids, Receipt receipt) {
+        if (authorizer != null) {
+            try {
+                RetrievalScope current = authorizer.resolveCurrent(ids);
+                if (current != null) {
+                    return current;
+                }
+            } catch (RuntimeException ignored) {
+                // 权限源异常可能带身份或查询明细；对外只保留通用拒绝和实际观察到的回执。
+            }
+        }
+        throw new ProtocolException("Retrieval not authorized", receipt, false);
+    }
+
     private Reply<JsonNode> exchange(WebClient.RequestHeadersSpec<?> request, boolean mutation) {
         // 总超时可能发生在收到响应头之后，只保留本次调用确实观察到的两个数值。
         AtomicReference<Receipt> observed = new AtomicReference<>(new Receipt(null, null));
@@ -253,6 +331,80 @@ public final class RagFlowDocumentClient {
     public record Receipt(Integer httpStatus, Integer businessCode) {}
 
     public record Reply<T>(Receipt receipt, T value) {}
+
+    /**
+     * 由可信业务端绑定当前请求实现：每次重新读取主体、企业、共享、有效版本和投影；
+     * 指定的每个块均须对该投影可用。空集合只免除逐块核对，不免除文档授权。拒绝或未知返回 null。
+     */
+    @FunctionalInterface
+    public interface RetrievalAuthorizer {
+        RetrievalScope resolveCurrent(Set<String> candidateChunkIds);
+    }
+
+    /** 服务端当前业务授权快照；不是引擎赋予的权限，也不是发给引擎的查询参数。 */
+    public record RetrievalScope(DocumentRef document, String memberKey, String enterpriseKey, String versionKey,
+                                 String generationKey, String aclRevision) {
+        public RetrievalScope {
+            Objects.requireNonNull(document, "Document reference required");
+            if (memberKey == null || memberKey.isBlank() || enterpriseKey == null || enterpriseKey.isBlank()
+                    || versionKey == null || versionKey.isBlank() || generationKey == null || generationKey.isBlank()
+                    || aclRevision == null || aclRevision.isBlank()) {
+                throw new IllegalArgumentException("Incomplete retrieval scope");
+            }
+        }
+    }
+
+    /** 块引用与原文，不返回引擎的高亮 HTML、文件名或未经解释的坐标。 */
+    public record RetrievalHit(String chunkId, String content) {
+        @Override
+        public String toString() {
+            return "RetrievalHit[content omitted]";
+        }
+    }
+
+    /** 不直接暴露正文。每次消费此结果（如组装模型输入）必须使用当前请求的可信授权源。 */
+    public static final class RetrievalResult {
+        private final RetrievalScope scope;
+        private final Set<String> ids;
+        private final List<RetrievalHit> hits;
+        private final Receipt receipt;
+
+        private RetrievalResult(RetrievalScope scope, Set<String> ids, List<RetrievalHit> hits, Receipt receipt) {
+            this.scope = scope;
+            this.ids = Set.copyOf(ids);
+            this.hits = List.copyOf(hits);
+            this.receipt = receipt;
+        }
+
+        /** 只在使用时调用；不可将本次放行的明文列表作为未来请求的缓存。 */
+        public AuthorizedHits readAuthorizedHits(RetrievalAuthorizer authorizer) {
+            requireCurrent(authorizer);
+            return new AuthorizedHits(scope, hits);
+        }
+
+        private void requireCurrent(RetrievalAuthorizer authorizer) {
+            if (!scope.equals(requireScope(authorizer, ids, receipt))) {
+                throw new ProtocolException("Retrieval authorization changed", receipt, false);
+            }
+        }
+
+        @Override
+        public String toString() {
+            return "RetrievalResult[scope and hits omitted]";
+        }
+    }
+
+    /** 本次消费的版本、代次、库/文档与块构成引用；授权不会随明文结果延续。 */
+    public record AuthorizedHits(RetrievalScope scope, List<RetrievalHit> hits) {
+        public AuthorizedHits {
+            hits = List.copyOf(hits);
+        }
+
+        @Override
+        public String toString() {
+            return "AuthorizedHits[scope and hits omitted]";
+        }
+    }
 
     /** total 是引擎的总数，不是本页可用块数。 */
     public record ChunkPage(DocumentRef document, int page, long total, List<String> availableChunkIds) {
