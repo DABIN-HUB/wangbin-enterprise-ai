@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.pms.service.kb.content;
 import cn.hutool.core.collection.CollUtil;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
+import cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX;
 import cn.iocoder.yudao.module.pms.controller.admin.kb.content.vo.document.PmsKnowledgeDocumentCreateReqVO;
 import cn.iocoder.yudao.module.pms.controller.admin.kb.content.vo.document.PmsKnowledgeDocumentMoveReqVO;
 import cn.iocoder.yudao.module.pms.controller.admin.kb.content.vo.document.PmsKnowledgeDocumentSearchPageReqVO;
@@ -11,8 +12,8 @@ import cn.iocoder.yudao.module.pms.dal.dataobject.kb.content.PmsKnowledgeDocumen
 import cn.iocoder.yudao.module.pms.dal.dataobject.kb.content.PmsKnowledgeFolderDO;
 import cn.iocoder.yudao.module.pms.dal.mysql.kb.content.PmsKnowledgeDocumentMapper;
 import cn.iocoder.yudao.module.pms.enums.kb.content.PmsKnowledgeDocumentStatusEnum;
-import cn.iocoder.yudao.module.pms.service.kb.interaction.PmsKnowledgeFavoriteService;
-import cn.iocoder.yudao.module.pms.service.kb.interaction.PmsKnowledgeViewRecordService;
+import cn.iocoder.yudao.module.pms.dal.mysql.kb.library.PmsKnowledgeLibraryMapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import cn.iocoder.yudao.module.pms.service.kb.library.PmsKnowledgeLibraryMemberService;
 import cn.iocoder.yudao.module.pms.service.kb.recycle.PmsKnowledgeRecycleService;
 import jakarta.annotation.Resource;
@@ -39,6 +40,7 @@ import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_DOC
 import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_DOCUMENT_MOVE_INVALID;
 import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_DOCUMENT_MOVE_TARGET_INVALID;
 import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_DOCUMENT_NOT_EXISTS;
+import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_MOVE_SCOPE_INVALID;
 import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_DOCUMENT_PARENT_INVALID;
 
 /**
@@ -62,11 +64,7 @@ public class PmsKnowledgeDocumentServiceImpl implements PmsKnowledgeDocumentServ
     @Resource
     private PmsKnowledgeDocumentLabelService documentLabelService;
     @Resource
-    @Lazy // 延迟加载，避免循环依赖
-    private PmsKnowledgeFavoriteService favoriteService;
-    @Resource
-    @Lazy // 延迟加载，避免循环依赖
-    private PmsKnowledgeViewRecordService viewRecordService;
+    private PmsKnowledgeLibraryMapper libraryMapper;
     @Resource
     @Lazy // 延迟加载，避免循环依赖
     private PmsKnowledgeRecycleService recycleService;
@@ -122,8 +120,15 @@ public class PmsKnowledgeDocumentServiceImpl implements PmsKnowledgeDocumentServ
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void moveDocument(PmsKnowledgeDocumentMoveReqVO moveReqVO, Long userId) {
-        // 1.1 校验源文档存在
-        PmsKnowledgeDocumentDO document = validateDocumentExists(moveReqVO.getId());
+        // 两个锁定读都在第一次快照读之前。先绑定真实源对象与库，错误库不查询其存在性。
+        PmsKnowledgeDocumentDO document = documentMapper.selectOne(new LambdaQueryWrapperX<PmsKnowledgeDocumentDO>()
+                .select(PmsKnowledgeDocumentDO::getId, PmsKnowledgeDocumentDO::getLibraryId, PmsKnowledgeDocumentDO::getPermissionId, PmsKnowledgeDocumentDO::getStatus)
+                .eq(PmsKnowledgeDocumentDO::getId, moveReqVO.getId()).eq(PmsKnowledgeDocumentDO::getLibraryId, moveReqVO.getTargetLibraryId())
+                .ne(PmsKnowledgeDocumentDO::getStatus, PmsKnowledgeDocumentStatusEnum.RECYCLED.getStatus()).last("FOR UPDATE"));
+        if (document == null || !libraryMapper.lockActiveLibraryForPlacement(document.getLibraryId(),
+                PmsKnowledgeDocumentStatusEnum.NORMAL.getStatus())) {
+            throw exception(KNOWLEDGE_MOVE_SCOPE_INVALID);
+        }
         // 1.2 校验移动目标只能选择一种容器
         if (notEqual(PmsKnowledgeDocumentDO.FOLDER_ID_ROOT, moveReqVO.getTargetFolderId())
                 && notEqual(PmsKnowledgeDocumentDO.PARENT_ID_ROOT, moveReqVO.getTargetParentId())) {
@@ -131,7 +136,6 @@ public class PmsKnowledgeDocumentServiceImpl implements PmsKnowledgeDocumentServ
         }
         // 1.3 校验源知识库和目标知识库可读
         libraryMemberService.validateLibraryReadable(document.getLibraryId(), userId);
-        libraryMemberService.validateLibraryReadable(moveReqVO.getTargetLibraryId(), userId);
         // 1.4 移动会改变目录结构，校验源文档管理权限
         contentPermissionService.validateContentPermissionManageable(
                 document.getPermissionId(), document.getLibraryId(), userId);
@@ -141,37 +145,16 @@ public class PmsKnowledgeDocumentServiceImpl implements PmsKnowledgeDocumentServ
                 .setParentId(moveReqVO.getTargetParentId());
         normalizeAndValidateDocumentPlacement(placement, document, userId);
 
-        // 2.1 获得文档子树
-        List<PmsKnowledgeDocumentDO> documents = getDocumentDescendantList(document);
-        // 2.2 跨知识库移动时复制权限，避免影响原知识库内容
-        Set<Long> sourcePermissionIds = convertSet(documents, PmsKnowledgeDocumentDO::getPermissionId);
-        boolean crossLibrary = notEqual(document.getLibraryId(), moveReqVO.getTargetLibraryId());
-        Map<Long, Long> clonedPermissionIdMap = !crossLibrary
-                ? Collections.emptyMap()
-                : contentPermissionService.cloneContentPermissions(sourcePermissionIds, moveReqVO.getTargetLibraryId());
-
-        // 3. 更新文档位置，并同步全部子文档所属知识库与权限
-        for (PmsKnowledgeDocumentDO item : documents) {
-            item.setLibraryId(moveReqVO.getTargetLibraryId());
-            if (CollUtil.isNotEmpty(clonedPermissionIdMap)) {
-                item.setPermissionId(clonedPermissionIdMap.get(item.getPermissionId()));
-            }
-            if (item.getId().equals(document.getId())) {
-                item.setFolderId(placement.getFolderId()).setParentId(placement.getParentId());
-            }
-        }
-        if (CollUtil.isNotEmpty(documents)) {
-            documentMapper.updateBatch(documents);
-        }
-
-        // 4. 跨知识库移动时同步关注和最近浏览记录的当前归属
-        if (crossLibrary) {
-            Set<Long> documentIds = convertSet(documents, PmsKnowledgeDocumentDO::getId);
-            favoriteService.updateFavoriteLibraryIdByEntityIds(Collections.emptySet(), documentIds, moveReqVO.getTargetLibraryId());
-            viewRecordService.updateViewRecordLibraryIdByEntityIds(Collections.emptySet(), documentIds, moveReqVO.getTargetLibraryId());
-        }
-        if (CollUtil.isNotEmpty(clonedPermissionIdMap)) {
-            contentPermissionService.deleteUnusedContentPermissions(sourcePermissionIds);
+        // 只写所选文档的位置；不覆盖子文档、原件、内容、权限或历史引用。
+        if (documentMapper.update(new LambdaUpdateWrapper<PmsKnowledgeDocumentDO>()
+                .eq(PmsKnowledgeDocumentDO::getId, document.getId())
+                .eq(PmsKnowledgeDocumentDO::getLibraryId, document.getLibraryId())
+                .eq(PmsKnowledgeDocumentDO::getStatus, document.getStatus())
+                .eq(PmsKnowledgeDocumentDO::getPermissionId, document.getPermissionId())
+                .set(PmsKnowledgeDocumentDO::getFolderId, placement.getFolderId())
+                .set(PmsKnowledgeDocumentDO::getParentId, placement.getParentId())
+                .set(PmsKnowledgeDocumentDO::getUpdater, userId.toString())) != 1) {
+            throw exception(KNOWLEDGE_MOVE_SCOPE_INVALID);
         }
     }
 
@@ -258,20 +241,7 @@ public class PmsKnowledgeDocumentServiceImpl implements PmsKnowledgeDocumentServ
         return documents;
     }
 
-    @Override
-    public void moveDocumentList(Collection<PmsKnowledgeDocumentDO> documents, Long targetLibraryId,
-                                 Map<Long, Long> permissionIdMap) {
-        if (CollUtil.isEmpty(documents)) {
-            return;
-        }
-        for (PmsKnowledgeDocumentDO document : documents) {
-            document.setLibraryId(targetLibraryId);
-            if (CollUtil.isNotEmpty(permissionIdMap)) {
-                document.setPermissionId(permissionIdMap.get(document.getPermissionId()));
-            }
-        }
-        documentMapper.updateBatch(documents);
-    }
+
 
     @Override
     public PageResult<PmsKnowledgeDocumentDO> getDocumentSearchPage(
@@ -407,10 +377,22 @@ public class PmsKnowledgeDocumentServiceImpl implements PmsKnowledgeDocumentServ
         }
         // 3.4 校验文档不能移动到自身或子文档下
         if (document != null) {
-            List<PmsKnowledgeDocumentDO> documents = getDocumentDescendantList(document);
-            Set<Long> documentIds = convertSet(documents, PmsKnowledgeDocumentDO::getId);
-            if (documentIds.contains(placement.getParentId())) {
-                throw exception(KNOWLEDGE_DOCUMENT_MOVE_INVALID);
+            Set<Long> visited = new LinkedHashSet<>();
+            visited.add(document.getId());
+            PmsKnowledgeDocumentDO ancestor = parent;
+            while (true) {
+                if (!visited.add(ancestor.getId()) || notEqual(document.getLibraryId(), ancestor.getLibraryId())
+                        || notEqual(PmsKnowledgeDocumentStatusEnum.NORMAL.getStatus(), ancestor.getStatus())) {
+                    throw exception(KNOWLEDGE_DOCUMENT_MOVE_INVALID);
+                }
+                Long next = ancestor.getParentId();
+                if (PmsKnowledgeDocumentDO.PARENT_ID_ROOT.equals(next)) break;
+                if (next == null) throw exception(KNOWLEDGE_DOCUMENT_PARENT_INVALID);
+                ancestor = documentMapper.selectOne(new LambdaQueryWrapperX<PmsKnowledgeDocumentDO>()
+                        .select(PmsKnowledgeDocumentDO::getId, PmsKnowledgeDocumentDO::getLibraryId,
+                                PmsKnowledgeDocumentDO::getParentId, PmsKnowledgeDocumentDO::getStatus)
+                        .eq(PmsKnowledgeDocumentDO::getId, next));
+                if (ancestor == null) throw exception(KNOWLEDGE_DOCUMENT_PARENT_INVALID);
             }
         }
         // 3.5 创建时校验可编辑，移动时校验目标父文档管理权限

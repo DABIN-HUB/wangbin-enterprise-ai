@@ -17,6 +17,13 @@ import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.
 @Mapper
 public interface PmsKnowledgeLibraryMapper extends BaseMapperX<PmsKnowledgeLibraryDO> {
 
+    /** 目录移动在读取树之前按知识库主键串行化，避免并发构成环。 */
+    default boolean lockActiveLibraryForPlacement(Long libraryId, Integer normalStatus) {
+        return libraryId != null && selectOne(new LambdaQueryWrapperX<PmsKnowledgeLibraryDO>()
+                .select(PmsKnowledgeLibraryDO::getId).eq(PmsKnowledgeLibraryDO::getId, libraryId)
+                .eq(PmsKnowledgeLibraryDO::getStatus, normalStatus).last("FOR UPDATE")) != null;
+    }
+
     default List<Long> selectIdList(Boolean openStatus, Integer status) {
         return convertList(selectList(new LambdaQueryWrapperX<PmsKnowledgeLibraryDO>()
                 .eq(PmsKnowledgeLibraryDO::getStatus, status)

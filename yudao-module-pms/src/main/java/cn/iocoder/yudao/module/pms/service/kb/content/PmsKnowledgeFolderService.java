@@ -41,7 +41,7 @@ public interface PmsKnowledgeFolderService {
     void deleteFolder(Long id, Long userId);
 
     /**
-     * 移动文件夹到目标目录，跨知识库移动时复制内容权限
+     * 在同一知识库内移动文件夹，不改变后代文档的归属或权限。
      *
      * @param moveReqVO 移动信息
      * @param userId 用户编号

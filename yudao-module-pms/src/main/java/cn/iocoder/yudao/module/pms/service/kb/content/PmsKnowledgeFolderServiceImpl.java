@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.pms.service.kb.content;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
+import cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX;
 import cn.iocoder.yudao.module.pms.controller.admin.kb.content.vo.folder.PmsKnowledgeFolderMoveReqVO;
 import cn.iocoder.yudao.module.pms.controller.admin.kb.content.vo.folder.PmsKnowledgeFolderSaveReqVO;
 import cn.iocoder.yudao.module.pms.dal.dataobject.kb.content.PmsKnowledgeDocumentDO;
@@ -10,8 +11,8 @@ import cn.iocoder.yudao.module.pms.dal.dataobject.kb.content.PmsKnowledgeFolderD
 import cn.iocoder.yudao.module.pms.dal.mysql.kb.content.PmsKnowledgeFolderMapper;
 import cn.iocoder.yudao.module.pms.enums.kb.content.PmsKnowledgeDocumentStatusEnum;
 import cn.iocoder.yudao.module.pms.service.kb.content.PmsKnowledgeContentPermissionService;
-import cn.iocoder.yudao.module.pms.service.kb.interaction.PmsKnowledgeFavoriteService;
-import cn.iocoder.yudao.module.pms.service.kb.interaction.PmsKnowledgeViewRecordService;
+import cn.iocoder.yudao.module.pms.dal.mysql.kb.library.PmsKnowledgeLibraryMapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import cn.iocoder.yudao.module.pms.service.kb.library.PmsKnowledgeLibraryMemberService;
 import cn.iocoder.yudao.module.pms.service.kb.recycle.PmsKnowledgeRecycleService;
 import jakarta.annotation.Resource;
@@ -25,13 +26,13 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertSet;
 import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_FOLDER_MOVE_INVALID;
 import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_FOLDER_NOT_EXISTS;
+import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_MOVE_SCOPE_INVALID;
 import static cn.iocoder.yudao.module.pms.enums.ErrorCodeConstants.KNOWLEDGE_FOLDER_PARENT_INVALID;
 
 /**
@@ -54,11 +55,7 @@ public class PmsKnowledgeFolderServiceImpl implements PmsKnowledgeFolderService 
     @Resource
     private PmsKnowledgeContentPermissionService contentPermissionService;
     @Resource
-    @Lazy // 延迟加载，避免循环依赖
-    private PmsKnowledgeFavoriteService favoriteService;
-    @Resource
-    @Lazy // 延迟加载，避免循环依赖
-    private PmsKnowledgeViewRecordService viewRecordService;
+    private PmsKnowledgeLibraryMapper libraryMapper;
     @Resource
     @Lazy // 延迟加载，避免循环依赖
     private PmsKnowledgeRecycleService recycleService;
@@ -129,11 +126,17 @@ public class PmsKnowledgeFolderServiceImpl implements PmsKnowledgeFolderService 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void moveFolder(PmsKnowledgeFolderMoveReqVO moveReqVO, Long userId) {
-        // 1.1 校验源文件夹存在
-        PmsKnowledgeFolderDO folder = validateFolderExists(moveReqVO.getId());
+        // 两个锁定读都在第一次快照读之前。先绑定真实源对象与库，错误库不查询其存在性。
+        PmsKnowledgeFolderDO folder = folderMapper.selectOne(new LambdaQueryWrapperX<PmsKnowledgeFolderDO>()
+                .select(PmsKnowledgeFolderDO::getId, PmsKnowledgeFolderDO::getLibraryId, PmsKnowledgeFolderDO::getPermissionId, PmsKnowledgeFolderDO::getStatus)
+                .eq(PmsKnowledgeFolderDO::getId, moveReqVO.getId()).eq(PmsKnowledgeFolderDO::getLibraryId, moveReqVO.getTargetLibraryId())
+                .ne(PmsKnowledgeFolderDO::getStatus, PmsKnowledgeDocumentStatusEnum.RECYCLED.getStatus()).last("FOR UPDATE"));
+        if (folder == null || !libraryMapper.lockActiveLibraryForPlacement(folder.getLibraryId(),
+                PmsKnowledgeDocumentStatusEnum.NORMAL.getStatus())) {
+            throw exception(KNOWLEDGE_MOVE_SCOPE_INVALID);
+        }
         // 1.2 校验源知识库和目标知识库可读
         libraryMemberService.validateLibraryReadable(folder.getLibraryId(), userId);
-        libraryMemberService.validateLibraryReadable(moveReqVO.getTargetLibraryId(), userId);
         // 1.3 移动会改变目录结构，校验源文件夹管理权限
         contentPermissionService.validateContentPermissionManageable(
                 folder.getPermissionId(), folder.getLibraryId(), userId);
@@ -150,46 +153,24 @@ public class PmsKnowledgeFolderServiceImpl implements PmsKnowledgeFolderService 
         }
 
         // 2. 禁止移动到自身或子文件夹
-        List<PmsKnowledgeFolderDO> folders = getFolderDescendants(folder);
-        Set<Long> folderIds = convertSet(folders, PmsKnowledgeFolderDO::getId);
-        if (folderIds.contains(moveReqVO.getTargetParentId())) {
-            throw exception(KNOWLEDGE_FOLDER_MOVE_INVALID);
-        }
-
-        // 3. 跨知识库移动时复制权限，避免与原知识库中复用同一权限的内容相互影响
-        List<PmsKnowledgeDocumentDO> documents = documentService.getDocumentListByFolderIds(folderIds);
-        Set<Long> sourcePermissionIds = new LinkedHashSet<>(convertSet(folders, PmsKnowledgeFolderDO::getPermissionId));
-        sourcePermissionIds.addAll(convertSet(documents, PmsKnowledgeDocumentDO::getPermissionId));
-        Map<Long, Long> clonedPermissionIdMap = ObjectUtil.equal(folder.getLibraryId(), moveReqVO.getTargetLibraryId())
-                ? Collections.emptyMap()
-                : contentPermissionService.cloneContentPermissions(sourcePermissionIds, moveReqVO.getTargetLibraryId());
-        boolean crossLibrary = ObjectUtil.notEqual(folder.getLibraryId(), moveReqVO.getTargetLibraryId());
-
-        // 4. 更新目录位置，并同步子文件夹和文档所属知识库与权限
-        for (PmsKnowledgeFolderDO item : folders) {
-            item.setLibraryId(moveReqVO.getTargetLibraryId());
-            if (CollUtil.isNotEmpty(clonedPermissionIdMap)) {
-                item.setPermissionId(clonedPermissionIdMap.get(item.getPermissionId()));
+        Set<Long> visited = new LinkedHashSet<>();
+        visited.add(folder.getId());
+        for (PmsKnowledgeFolderDO ancestor = targetParent; ancestor != null; ) {
+            if (!visited.add(ancestor.getId()) || ancestor.getParentId() == null) {
+                throw exception(KNOWLEDGE_FOLDER_MOVE_INVALID);
             }
-            if (item.getId().equals(folder.getId())) {
-                item.setParentId(moveReqVO.getTargetParentId());
-            }
+            ancestor = validateFolderParent(folder.getLibraryId(), ancestor.getParentId());
         }
-        if (CollUtil.isNotEmpty(folders)) {
-            folderMapper.updateBatch(folders);
-        }
-        documentService.moveDocumentList(documents, moveReqVO.getTargetLibraryId(), clonedPermissionIdMap);
 
-        // 5. 跨知识库移动时同步关注和最近浏览记录的当前归属
-        if (crossLibrary) {
-            Set<Long> documentIds = convertSet(documents, PmsKnowledgeDocumentDO::getId);
-            favoriteService.updateFavoriteLibraryIdByEntityIds(folderIds, documentIds,
-                    moveReqVO.getTargetLibraryId());
-            viewRecordService.updateViewRecordLibraryIdByEntityIds(folderIds, documentIds,
-                    moveReqVO.getTargetLibraryId());
-        }
-        if (CollUtil.isNotEmpty(clonedPermissionIdMap)) {
-            contentPermissionService.deleteUnusedContentPermissions(sourcePermissionIds);
+        // 后代继续引用同一目录，只修改被移动目录的直接父节点。
+        if (folderMapper.update(new LambdaUpdateWrapper<PmsKnowledgeFolderDO>()
+                .eq(PmsKnowledgeFolderDO::getId, folder.getId())
+                .eq(PmsKnowledgeFolderDO::getLibraryId, folder.getLibraryId())
+                .eq(PmsKnowledgeFolderDO::getStatus, folder.getStatus())
+                .eq(PmsKnowledgeFolderDO::getPermissionId, folder.getPermissionId())
+                .set(PmsKnowledgeFolderDO::getParentId, targetParent == null ? PmsKnowledgeFolderDO.PARENT_ID_ROOT : targetParent.getId())
+                .set(PmsKnowledgeFolderDO::getUpdater, userId.toString())) != 1) {
+            throw exception(KNOWLEDGE_MOVE_SCOPE_INVALID);
         }
     }
 

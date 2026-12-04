@@ -2,6 +2,8 @@
 
 产品：星核企业 AI 知识平台 / StarCore Enterprise AI。范围：任务书 §4.3、§5.2；主责需求 `KB-001` 至 `KB-014`。本设计派生自 [PRODUCT-REQUIREMENTS.md](PRODUCT-REQUIREMENTS.md)，不是第二份需求基线。T01 仅编制概念设计；下文对象、关系、动作、状态名称是评审用业务语义，不是冻结的物理表、字段、接口或开发授权。
 
+**有效补记（2026-12-04）：** 本文 T01 审核稿中 Q08/Q10/Q11、Q09/Q23/Q12/Q15/Q18 的「推荐／未决」为历史表述。现行规则以[已确认业务基线](../development/T04-KNOWLEDGE-BASELINE.md)及[产品决定原账](OPEN-QUESTIONS.md)为准。Q06、Q26 未在此次裁定。
+
 ## 1. 决策及现状证据
 
 ### 1.1 强制边界与候选业务底座

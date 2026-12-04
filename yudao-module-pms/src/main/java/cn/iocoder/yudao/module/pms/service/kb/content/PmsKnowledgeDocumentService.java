@@ -47,7 +47,7 @@ public interface PmsKnowledgeDocumentService {
     void deleteDocument(Long id, Long userId);
 
     /**
-     * 移动文档到目标目录，跨知识库移动时复制内容权限
+     * 在同一知识库内移动文档，不改变所属库或权限。
      *
      * @param moveReqVO 移动信息
      * @param userId 用户编号
@@ -126,15 +126,7 @@ public interface PmsKnowledgeDocumentService {
      */
     List<PmsKnowledgeDocumentDO> getDocumentListByFolderIds(Collection<Long> folderIds);
 
-    /**
-     * 更新文档移动到其他知识库时的归属和内容权限
-     *
-     * @param documents 文档列表
-     * @param targetLibraryId 目标知识库编号
-     * @param permissionIdMap 原权限编号到新权限编号的映射
-     */
-    void moveDocumentList(Collection<PmsKnowledgeDocumentDO> documents, Long targetLibraryId,
-                          Map<Long, Long> permissionIdMap);
+
 
     /**
      * 使用 MySQL 搜索当前用户可读的文档（用户可按需二次开发，使用 Elasticsearch 检索）
