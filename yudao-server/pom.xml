@@ -108,6 +108,13 @@
 <!--            <version>${revision}</version>-->
 <!--        </dependency>-->
 
+        <!-- 独立企业 AI 平台，不改变原 AI Agent 平台的启用状态 -->
+        <dependency>
+            <groupId>cn.iocoder.boot</groupId>
+            <artifactId>yudao-module-enterprise-ai</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
         <!-- IoT 物联网相关模块。默认注释，保证编译速度 -->
 <!--        <dependency>-->
 <!--            <groupId>cn.iocoder.boot</groupId>-->
